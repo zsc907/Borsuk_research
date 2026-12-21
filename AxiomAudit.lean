@@ -1,0 +1,30 @@
+import BorsukFormal
+
+#print axioms BorsukFormal.closedUnitBall_fixedPoint
+#print axioms BorsukFormal.partition_of_normalized
+#print axioms BorsukFormal.countable_fullRankNeighbors
+#print axioms BorsukFormal.balanced_fullRank_null
+#print axioms BorsukFormal.exists_enclosing_open_ball
+#print axioms BorsukFormal.balanced_normal_null
+#print axioms BorsukFormal.exists_goodCenter
+#print axioms BorsukFormal.exists_rotation_avoiding_orthogonal_pairs
+#print axioms BorsukFormal.Chord.equal_cover
+#print axioms BorsukFormal.borsuk_of_acuteConeCover
+#print axioms BorsukFormal.acuteConeCover_of_vertex_replacement
+#print axioms BorsukFormal.borsuk_four
+#print axioms BorsukFormal.borsuk_five
+#print axioms BorsukFormal.borsuk_six
+#print axioms BorsukFormal.borsuk_seven
+#print axioms BorsukFormal.borsuk_eight
+#print axioms BorsukFormal.SevenCertificate.chamberSystems_count
+#print axioms BorsukFormal.SevenCertificate.chamberSystems_exhaustive
+#print axioms BorsukFormal.SevenCertificate.chamberSystems_valid
+#print axioms BorsukFormal.SevenCertificate.representatives_count
+#print axioms BorsukFormal.SevenCertificate.orbit_count
+#print axioms BorsukFormal.SevenCertificate.chamber_vertices_exact
+#print axioms BorsukFormal.SevenCertificate.original_vertices_exact
+#print axioms BorsukFormal.SevenCertificate.chamber_vertex_count
+#print axioms BorsukFormal.SevenCertificate.original_vertex_count
+#print axioms BorsukFormal.SevenCertificate.all_faces_positive
+#print axioms BorsukFormal.SevenCertificate.all_faces_acute
+#print axioms BorsukFormal.SevenCertificate.appendix_face_statistics

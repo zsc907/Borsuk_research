@@ -1,0 +1,455 @@
+% !TeX program = lualatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,caption,enumitem}
+\usepackage[hidelinks,unicode]{hyperref}
+\setlength{\emergencystretch}{2em}
+\setlist{topsep=5pt,itemsep=4pt}
+\raggedbottom
+\captionsetup{font=small,labelfont=bf}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\renewcommand{\proofname}{Proof}
+\renewcommand{\qedsymbol}{\textup{QED}}
+\renewcommand{\abstractname}{Abstract}
+\renewcommand{\refname}{References}
+\renewcommand{\tablename}{Table}
+\title{Upper Bounds for the Borsuk Numbers in Dimensions Four through Eight}
+\author{Chen Zhisui}
+\date{}
+\hypersetup{pdfauthor={Chen Zhisui},pdftitle={Upper Bounds for the Borsuk Numbers in Dimensions Four through Eight}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the Borsuk numbers in dimensions four through eight are at most $6,10,17,30,46$, respectively. The proof reduces partitions into pieces of strictly smaller diameter to sphere coverings in Euclidean space of dimension two less, with nonnegative inner products between any two directions in each closed set. The reduction treats active unit chords with unequal and equal endpoint radii separately. The finite certificate for the seven-dimensional bound uses exact arithmetic. The certificate data are given in Section~\ref{sec:transverse-five}, and the exact verification steps are described in the appendix.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+The Borsuk partition problem \cite{borsuk} asks how many pieces of strictly smaller diameter suffice to partition a bounded set in Euclidean space. Let $b(d)$ be the least integer that works for every bounded set $K\subset\mathbb R^d$ of positive diameter. Each piece must have diameter strictly less than $\operatorname{diam}K$. Write $B(c,R)$ and $\overline B(c,R)$ for the open and closed balls, respectively, of radius $R$ centered at $c$.
+
+\begin{theorem}\label{thm:bounds}
+In dimensions four through eight,
+\[
+b(4)\le6,\qquad b(5)\le10,\qquad b(6)\le17,\qquad b(7)\le30,\qquad b(8)\le46.
+\]
+\end{theorem}
+
+Let $N_k$ be the least number of closed sets covering the unit sphere of $\mathbb R^k$ such that any two vectors in the same set have nonnegative inner product. Lemma~\ref{lem:reduction} gives $b(d)\le N_{d-2}+2$, and Section~\ref{sec:coverings} supplies the corresponding sphere coverings. The construction in transverse dimension five uses finitely many exact arithmetic checks. The certificate data and exact verification steps appear in Section~\ref{sec:transverse-five} and Appendix~\ref{app:certificate}.
+
+Lassak \cite{lassak} proved the general bound $b(d)\le2^{d-1}+1$. Tolmachev \cite{tolmachev} studied a quantitative reduction to coverings of $S^{d-2}$ and obtained upper bounds in dimensions four through eight. Chalmers \cite{chalmers} also proved $b(4)\le6$. Lemma~\ref{lem:reduction} uses direction coverings of $S^{d-3}$ and handles the cases of equality at unit distance in the reduction.
+
+\begin{table}[!htbp]
+\centering
+\caption{Upper bounds for the transverse sphere covering numbers and the Borsuk numbers.}\label{table:bounds}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$d$ & $4$ & $5$ & $6$ & $7$ & $8$ \\
+\midrule
+Upper bound for $N_{d-2}$ & $4$ & $8$ & $15$ & $28$ & $44$ \\
+Upper bound for $b(d)$ & $6$ & $10$ & $17$ & $30$ & $46$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Take the closure of the original set and rescale it to diameter one. Write $K$ for the resulting compact set and $X\sim Y$ for $\|X-Y\|=1$, with both points in $K$. Call such a pair a unit chord. A nonempty compact subset $E$ of $K$ with no unit chord has diameter less than one, since the maximum distance is attained on $E\times E$. Its closed $\delta$-neighborhood relative to $K$ has diameter at most $\operatorname{diam} E+2\delta$, and its relative interior contains $E$ for $\delta>0$. Thus a finite family of compact subsets of diameter less than one can be enlarged slightly and still satisfy the same strict bound. To turn a cover into a partition, subtract the preceding sets from each successive set and restrict the result to the original set after undoing the rescaling.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\begin{lemma}[General position of the center]\label{lem:center}
+There exists a point $O$ such that $K\subset B(O,1/\sqrt2)$ and the following holds. If $p\in K$ has a unit neighbor and satisfies
+\begin{equation}\label{eq:balanced}
+\max_{Y\sim p}\|Y-O\|^2=\|p-O\|^2
+\end{equation}
+then the vectors $\{p-Y:Y\sim p\}$ do not span $\mathbb R^d$, and $p-O$ does not belong to the outward normal cone of $\operatorname{conv} K$ at $p$. An outward normal $a$ satisfies $a\cdot(X-p)\le0$ for all $X\in\operatorname{conv} K$.
+\end{lemma}
+
+\begin{proof}
+First, the centers of open balls of radius $1/\sqrt2$ containing $K$ form a nonempty open set. To see nonemptiness, let $\overline B(c,R)$ be a smallest enclosing ball. It exists because the maximum distance to $K$ is continuous in the center and tends to infinity as the center goes to infinity. The convex hull of the contact set is compact. Indeed, if a convex combination $\sum_i\lambda_i p_i$ has more than $d+1$ positive coefficients, there is a nonzero affine dependence $\sum_i\mu_i p_i=0$, $\sum_i\mu_i=0$ among those points. Replacing $\lambda_i$ by $\lambda_i-t\mu_i$, where $t=\min_{\mu_i>0}\lambda_i/\mu_i$, makes at least one positive coefficient zero while preserving nonnegativity, the sum of the coefficients, and the value of the convex combination. Repeating this step leaves at most $d+1$ terms. The convex hull is therefore the continuous image of the product of $d+1$ copies of the contact set with the closed simplex of weights.
+
+If $c$ were outside the convex hull of the contact set, strict separation would give a unit vector $a$ and $\gamma>0$ such that $a\cdot(X-c)\ge\gamma$ at every contact point. Moving the center to $c+ta$ for $t>0$ gives squared distance at most $R^2-t\gamma+t^2$ for each point with $a\cdot(X-c)>\gamma/2$. The remaining points form a compact set disjoint from the contact set, so their original squared distances have a uniform positive margin below $R^2$. For sufficiently small $t$, the maximum distance decreases, a contradiction. Thus $c=\sum_{i=1}^s\lambda_i p_i$ for contact points $p_i$ and $s\le d+1$. Expanding squared distances gives the circumradius estimate of Jung \cite{jung}.
+\[
+R^2=\frac12\sum_{i,j}\lambda_i\lambda_j\|p_i-p_j\|^2
+\le\frac12\Bigl(1-\sum_i\lambda_i^2\Bigr)
+\le\frac{d}{2(d+1)}<\frac12 .
+\]
+
+Put $C=\operatorname{conv}K$, which is compact by the same convex combination argument. For $Y\sim p$, the inclusion $C\subset\overline B(Y,1)$ gives $2(p-Y)\cdot(X-p)\le-\|X-p\|^2$ for every $X\in C$. If $p$ has $d$ linearly independent neighbor vectors $p-Y_1,\ldots,p-Y_d$, their strictly positive combinations form a nonempty open set, since the matrix with these vectors as columns is invertible. Choose a rational vector $v$ in this set. Combining the displayed inequality with the positive coefficients gives $v\cdot(X-p)<0$ for every $X\in C\setminus\{p\}$. Thus $p$ is the unique maximizer of $v\cdot X$ over $C$. Each rational vector can witness at most one such point, so there are at most countably many points whose neighbor vectors span $\mathbb R^d$.
+
+For fixed $p$, write $O=p-ta$, where $\|a\|=1$ and $t>0$. Condition \eqref{eq:balanced} fails when $O=p$. If $Y\sim p$, then $\|Y-O\|^2-\|p-O\|^2=1-2t\,a\cdot(p-Y)$, so \eqref{eq:balanced} is equivalent to
+\begin{equation}\label{eq:balance-ray}
+2t\min_{Y\sim p}a\cdot(p-Y)=1 .
+\end{equation}
+The left side is continuous in $(a,t)$ since the neighbor set of $p$ is compact. Each ray contains at most one solution. Polar integration therefore gives a null set of centers for fixed $p$. Taking the countable union over the points whose neighbor vectors span $\mathbb R^d$ excludes the first exceptional set of centers.
+
+Next consider the exceptional case where $p-O$ is an outward normal. A pair $(p,a)$ of a point and a unit outward normal can be parameterized by $s=p+a\in\partial(C+\overline B(0,1))$, with $p=P_C(s)$ the nearest-point projection. In fact, $\|p+a-X\|^2=1+\|p-X\|^2+2a\cdot(p-X)$, so the nearest point is $p$. Moving farther along $a$ leaves the parallel body. Conversely, this body consists of the points at distance at most one from $C$. Those at distance less than one are interior points, so every boundary point is at distance one. The projection inequality $(s-P_C(s))\cdot(X-P_C(s))\le0$ gives the corresponding unit outward normal. Applying this inequality at two projection points with the other point as the test point gives $\|P_C(s)-P_C(s')\|\le\|s-s'\|$.
+
+The boundary of the parallel body has finitely many $(d-1)$-dimensional Lipschitz charts. After translating an interior point to the origin, it is radially parameterized by $u\mapsto u/g(u)$, where $g$ is the gauge of the body. If the body contains a ball of radius $\rho>0$ and is contained in one of radius $R_1$, subadditivity gives $|g(x)-g(y)|\le\|x-y\|/\rho$, and $g\ge1/R_1$ on the unit sphere. The radial map is therefore Lipschitz, and one can compose it with finitely many charts of the unit sphere. On each chart use the Lipschitz map
+\[
+(s,t)\longmapsto P_C(s)-t\bigl(s-P_C(s)\bigr),\qquad 0<t<1.
+\]
+For admissible centers, $p\in K\subset B(O,1/\sqrt2)$ implies $t=\|p-O\|<1$. Restrict the parameters to $P_C(s)\in K$. Condition \eqref{eq:balance-ray} says that some unit neighbor satisfies $2t a\cdot(p-Y)=1$ and that none satisfies $2t a\cdot(p-Y)<1$. The first condition is a compact projection on closed chart pieces with $0\le t\le1$. The violation of the second is a countable union of compact projections, using the closed thresholds $1-1/j$. The parameter set is thus measurable. With the chart coordinate fixed, at most one $t$ qualifies. By Fubini's theorem and the preservation of null sets by Lipschitz maps between equal-dimensional Euclidean spaces, these centers also form a null set. The nonempty open set of admissible centers has positive measure, so some center lies outside both exceptional sets.
+\end{proof}
+
+\begin{lemma}[Avoiding orthogonal pairs in a common set]\label{lem:rotation}
+Let $U,V\subset S^{k-1}$ with $k\ge2$, and assume $u\cdot v\ge0$ for all $(u,v)\in U\times V$. Fix a finite family of closed direction sets with pairwise nonnegative inner products within each set. For almost every common orthogonal transformation of the family, no transformed set contains both members of an orthogonal pair from $U\times V$.
+\end{lemma}
+
+\begin{proof}
+Pass to the closures of $U$ and $V$, and put $W=\{(u,v)\in U\times V:u\cdot v=0\}$. For $\theta\in[\pi/6,\pi/3]$, the image of $(u,v,\theta)\mapsto\cos\theta\,u-\sin\theta\,v$ lies on $S^{k-1}$. The mixed inner products are nonnegative, so the squared distance between two images is at least
+\[
+\|\cos\theta\,u-\cos\theta'\,u'\|^2+
+\|\sin\theta\,v-\sin\theta'\,v'\|^2 .
+\]
+Expanding the two terms, using the lower bound $1/2$ on both the sine and the cosine and the identity $4\sin^2((\theta-\theta')/2)$ for the sum of the squared coefficient differences, shows that this expression bounds a positive constant times $\|u-u'\|^2+\|v-v'\|^2+|\theta-\theta'|^2$. Take the product of a maximal $\epsilon$-separated subset of $W$ with an angular grid of spacing $\epsilon$. The images are separated by a constant times $\epsilon$. Caps about the images with radius a sufficiently small fixed multiple of $\epsilon$ are disjoint, and each has area bounded below by a constant times $\epsilon^{k-1}$. The product thus has size $O(\epsilon^{-(k-1)})$. Here small caps of radius $r$ on $S^m$ have area of order $r^m$: orthogonal projection to the tangent plane at the cap center gives a ball of radius comparable to $r$, and the area factor of the inverse projection is uniformly bounded. The grid has order $\epsilon^{-1}$ points, so the maximal separated subset has size $O(\epsilon^{-(k-2)})$ and is an $\epsilon$-net. The same estimate holds for the orthogonal pairs within any one closed direction set.
+
+Apply a uniformly random orthogonal transformation, with probability given by normalized Haar measure, to a fixed orthonormal pair. The image of the first vector has probability $O(\epsilon^{k-1})$ of lying in a prescribed neighborhood of radius $O(\epsilon)$. Conditionally on that image, invariance under the orthogonal transformations fixing it makes the image of the second vector uniform on the perpendicular $S^{k-2}$ and has probability $O(\epsilon^{k-2})$ of hitting a second prescribed neighborhood. If the target ball meets the perpendicular sphere, recenter at a point of intersection and double the radius to apply the spherical cap estimate. For $k=2$, the second probability is bounded by one.
+
+If an orthogonal pair lies in a single transformed direction set, there are net points for $W$ and for the orthogonal pairs in that set whose images are within $O(\epsilon)$ of one another after transformation. Summing over the two nets bounds the probability for one set by $O(\epsilon^{-2(k-2)}\epsilon^{2k-3})=O(\epsilon)$. The same bound holds for the finite union. The exceptional transformations form the projection of a closed relation between compact spaces, hence a measurable set. Letting $\epsilon\to0$ proves the claim. Every nonempty open subset of the orthogonal group has positive Haar measure, so the transformation can also be chosen in a prescribed nonempty open set while avoiding finitely many families of such orthogonal pairs.
+\end{proof}
+
+\section{From transverse coverings to strictly smaller diameter}\label{sec:reduction}
+
+\begin{lemma}[Reduction to transverse coverings]\label{lem:reduction}
+For $d\ge4$, $b(d)\le N_{d-2}+2$.
+\end{lemma}
+
+\begin{proof}
+Choose a center from Lemma~\ref{lem:center} and translate it to $O=0$. Extend a cover by $N=N_{d-2}$ closed direction sets along rays to obtain $N$ closed cones containing zero. Set
+\[
+r=\max_{p\sim q}\min(\|p\|^2,\|q\|^2),\qquad
+A=K\cap\overline B(0,\sqrt r).
+\]
+The set of unit chords is nonempty and compact, so the maximum is attained. Call a unit chord attaining it an active chord. Each unit chord has at least one endpoint in $A$. It therefore suffices to cover $A$ by $N+1$ compact subsets of diameter less than one. Thicken these sets slightly within $K$ so that their relative interiors cover $A$. The complement of the union of the interiors is a compact set disjoint from $A$ and contains no unit chord, so it requires at most one additional piece.
+
+\subsection{Distance estimates}\label{sec:distance}
+
+Choose an active chord $p\sim q$ with $\|p\|^2=r\le\|q\|^2$. Write
+\[
+n=q-p,\qquad m=(p+q)/2=\beta e+hn,\qquad
+e\perp n,\quad \|e\|=1,\quad \beta,h\ge0.
+\]
+Here $n$ is a unit vector. Take $e$ along the perpendicular component of $m$ when that component is nonzero, and choose any unit $e\perp n$ otherwise. Since $p=m-n/2$ and $q=m+n/2$, the squared norms of the endpoints differ by $2h$, and their average is $\beta^2+h^2+1/4<1/2$, so $2\beta<1$. Fix a linear isometry between $\{e,n\}^{\perp}$ and $\mathbb R^{d-2}$ and use it to transfer the direction sets and cones to $\{e,n\}^{\perp}$. Write $X\in A$ as $X=m-\xi e+zn+w$, where $w\perp e,n$, and put $u=1/2-|z|$. The two unit-ball conditions give $\|X-m\|^2+1/4+|z|\le1$. Since $\|X-m\|^2\ge z^2$, we have $0\le u\le1/2$. If $u=0$, then $\|X-m\|^2=z^2=1/4$ and $X$ equals $p$ or $q$. Expanding $\|X\|^2\le\|p\|^2$ gives $\|X-m\|^2-2\beta\xi+2hz\le1/4-h$. Combining the two bounds yields
+\begin{equation}\label{eq:cap}
+\|X-m\|^2\le\frac14+\min\{u,2\beta\xi-2h(z+1/2)\}.
+\end{equation}
+For a second point $Y$, use the coordinates $(\eta,z',w',v)$ with $v=1/2-|z'|$, and write $(t)_+=\max(t,0)$. By \eqref{eq:cap} and $h(z+1/2)\ge0$, we have $E_X=1/4+u-(u-2\beta\xi)_+-\|X-m\|^2\ge0$, and similarly $E_Y\ge0$. Expanding $\|X-Y\|^2$ and using $2|z||z'|=1/2-u-v+2uv$ gives
+\begin{equation}\label{eq:distance}
+\begin{aligned}
+1-\|X-Y\|^2={}&(u-2\beta\xi)_++(v-2\beta\eta)_++2\xi\eta-2uv\\
+ &+E_X+E_Y+2(zz'+|z||z'|)+2w\cdot w'.
+\end{aligned}
+\end{equation}
+Assume $\xi,\eta\ge0$ and $w\cdot w'\ge0$. Every term in the second line of \eqref{eq:distance} is nonnegative. Replacing $u$ in the first line by $\min(u,2\beta\xi)$ decreases that line by $(u-2\beta\xi)_+(1-2v)\ge0$. Apply the same operation to $v$. Both positive-part terms then vanish, and the product of the two truncated variables is at most $4\beta^2\xi\eta$. Hence
+\begin{equation}\label{eq:slack}
+1-\|X-Y\|^2\ge 2(1-4\beta^2)\xi\eta .
+\end{equation}
+
+\subsection{Active chords with unequal endpoint radii}\label{sec:unequal}
+
+If some active chord has unequal endpoint radii, choose it, so that $h>0$. By \eqref{eq:cap}, $A\cap\{\xi\le0\}$ lies in the ball of radius $1/2$ centered at $m$. Equality on that sphere requires $z=-1/2$, and hence $X=p$. Since two points at distance one in this ball would both have to be on the sphere, the cap contains no unit chord. Compactness lets us enlarge the cap to $\xi\le\delta$ for some $\delta>0$ while preserving strict shrinkage. Otherwise a subsequence of unit chords in the caps $\xi\le1/j$ would converge to a unit chord in the cap $\xi\le0$. On the part with $\xi\ge\delta$, form $N$ closed sets according to the cone containing the transverse component $w$. By \eqref{eq:slack}, the squared diameter of each set is at most $1-2(1-4\beta^2)\delta^2<1$. Adding the cap gives the required cover.
+
+\subsection{Active chords with equal endpoint radii}\label{sec:equal}
+
+Now suppose every active chord has equal endpoint radii. For the chosen chord $p\sim q$, we have $h=0$. A unit neighbor of $p$ of squared norm larger than $r$ would form an active chord of unequal radii with $p$. Thus every unit neighbor of $p$ lies in $A$, and $p$ satisfies \eqref{eq:balanced}. Lemma~\ref{lem:center} also gives $\beta>0$, since $\beta=0$ would give $p=(p-q)/2$, and $p-q$ is outward normal to $\operatorname{conv}K$ at $p$ by the unit-neighbor inequality in the proof of Lemma~\ref{lem:center}.
+
+Write a unit neighbor of $p$ as $Y=p+\alpha n-\eta e+w'$, with $\alpha=z'+1/2$. The inequalities $\|Y-q\|^2=2-2\alpha\le1$ and $\|Y\|^2=r+1-\alpha-2\beta\eta\le r$ give $\alpha\ge1/2$ and $2\beta\eta\ge1-\alpha$. Moreover, $\alpha^2+\eta^2+\|w'\|^2=1$. Only $q$ has $\alpha=1$, and every other neighbor has $\eta>0$. Let $T$ be the set of unit neighbors with $w'=0$. This set is compact and contains $q$. For $Y\in T$,
+\begin{equation}\label{eq:planar}
+\alpha^2+\eta^2=1,\qquad \eta<2\beta\alpha .
+\end{equation}
+If the second inequality failed, then $\eta>0$ and $p=(\beta/\eta)(p-Y)+(1/2-\beta\alpha/\eta)(p-q)$ would be a nonnegative combination of outward normals, contrary to Lemma~\ref{lem:center}. Since $2\beta<1$, we obtain $\alpha>1/\sqrt2$. With $\eta\ge0$, this places $T$ in a unit circular arc of angular length at most $\pi/4$. Hence $\operatorname{diam}T\le2\sin(\pi/8)<1$.
+
+Let $F=A\cap\{\xi\le0\}$ and $H=A\cap\{\xi\ge0\}$. For $X\in F$, write $s=-\xi$ and $\ell=z+1/2$. Equation \eqref{eq:cap} gives $\|X-p\|^2\le\ell-2\beta s$. For any $Y\in A$, still denote its coordinates relative to $p$ by $\alpha,\eta,w'$. Since $(X-p)\cdot(Y-p)=\alpha\ell-\eta s+w\cdot w'$ and $\|Y-p\|\le1$, expansion gives, when $w\cdot w'\ge0$,
+\begin{equation}\label{eq:cross-cap}
+1-\|X-Y\|^2\ge (2\alpha-1)\ell+2(\beta-\eta)s .
+\end{equation}
+If $X\ne p$, then $\ell>0$. As $0\le2\beta s\le\ell$, the right side of \eqref{eq:cross-cap} is a convex combination of $(2\alpha-1)\ell$ and $(2\alpha-\eta/\beta)\ell$ with weights $1-2\beta s/\ell$ and $2\beta s/\ell$. By \eqref{eq:planar} and compactness, there is a $c>0$ such that both coefficients of $\ell$ are at least $c$ on a relative neighborhood of $T$ in $A$. Thus for $X\in F\setminus\{p\}$ and $Y$ in this neighborhood with $w\cdot w'\ge0$, we have $1-\|X-Y\|^2\ge c\ell>0$. In particular, only $p$ in $F$ can be an endpoint of a unit chord with a point of $T$.
+
+\textbf{Orienting the cones.} By Lemma~\ref{lem:center}, some $a=a_e e+a_w\ne0$ is perpendicular to all neighbor vectors of $p$. There is no $n$ component because $p\sim q$, so $a_w\cdot w'=a_e\eta$. If $a_w\ne0$, then $\eta\ge0$ puts all nonzero transverse neighbor directions in a single closed hemisphere, with pole given by normalizing either $a_w$ or its negative. If $a_w=0$, then $\eta=0$ and $q$ is the only unit neighbor. Any nonempty closed direction set from the cover can be rotated into a prescribed open hemisphere. To see this, take a basis of its linear span consisting of vectors in the set. Their sum has strictly positive inner product with every vector in the set, since the inner products are all nonnegative and simultaneous vanishing would make a vector in the span orthogonal to itself. Compactness gives a uniform positive margin. Thus there is a nonempty open set of orientations for which one reserved cone $D_1$ avoids all nonzero transverse directions of unit neighbors of $p$.
+
+Within this open set of orientations, apply Lemma~\ref{lem:rotation} to the following two families of orthogonal pairs. Two points are in a common cone if their transverse components lie in that cone. The zero vector belongs to every cone.
+
+\begin{enumerate}
+\item \textbf{Unit chords of $H$ with neither endpoint equal to $p$ or $q$.} For a chord in a common cone, $2\beta<1$ and \eqref{eq:slack} give $\xi\eta=0$. Interchange endpoints if necessary so that $\xi=0$. The first line of \eqref{eq:distance} then becomes $u(1-2v)+(v-2\beta\eta)_+$, with $u>0$. All terms are nonnegative. Unit distance therefore forces $v=1/2$, $2\beta\eta\ge v$ and $E_X=E_Y=w\cdot w'=0$. Thus the endpoints are in
+\[
+\begin{aligned}
+P_1&=\{X\in H\setminus\{p,q\}:\xi=0,\ \|X-m\|^2=1/4\},\\
+P_2&=\{Y\in H:z'=0,\ \|Y-m\|^2=3/4\}.
+\end{aligned}
+\]
+In $P_1$ we have $w\ne0$ since $\|w\|^2=1/4-z^2>0$. Every point of $P_2$ is a unit neighbor of both $p$ and $q$. It has $w'\ne0$, since otherwise it would belong to $T$ with $\alpha=1/2$, contradicting \eqref{eq:planar}. For every cross-pair, $\|X-Y\|^2=1-2w\cdot w'\le1$. Their unit transverse directions thus satisfy Lemma~\ref{lem:rotation}. After choosing the orientation, there is no unit chord of $H\setminus\{p,q\}$ in a common cone.
+\item \textbf{Purely transverse limit directions at $p$ and transverse directions of unit neighbors of $p$.} The first family consists of purely transverse limits of $(X_j-p)/\|X_j-p\|$ for $X_j\in A\setminus\{p\}$ tending to $p$. The second consists of the unit directions of the nonzero transverse components of $Y\sim p$. Since $\|X_j-Y\|\le1$, we have $(X_j-p)\cdot(Y-p)\ge\|X_j-p\|^2/2$. Divide by $\|X_j-p\|$ and take the limit. The resulting mixed inner products are nonnegative, so we can exclude orthogonal pairs from these two families in a common cone as well.
+\end{enumerate}
+
+\textbf{Rearranging the closed sets.} Put $Q_j=\{Y\in A:\operatorname{dist}(Y,T)\le1/j\}$ and set
+\[
+B_j=\{X\in F:\exists Y\in Q_j,\ X\sim Y\}.
+\]
+Each $B_j$ is the projection of a compact relation and contains $p$. If $X$ belongs to all the $B_j$, a convergent subsequence of neighboring witnesses gives $X\sim Y$ with $Y\in T$. Equation \eqref{eq:cross-cap} then gives $X=p$. Hence the $B_j$ decrease to $\{p\}$ and, by compactness, are eventually contained in every neighborhood of $p$.
+
+We claim that for sufficiently large $j$, no point of $B_j\setminus\{p\}$ has a unit neighbor in $A$ in a common cone. If this fails, take $X_j\in B_j\setminus\{p\}$, $Y_j\in Q_j$ and $Z_j\in A$ with $X_j\sim Y_j$, $X_j\sim Z_j$, and $X_j,Z_j$ in a common cone. Pass to a subsequence on which that cone is fixed and $X_j\to p$, $Y_j\to Y\in T$, $Z_j\to Z\in A$ and $\Delta_j/\|\Delta_j\|\to v_0$, where $\Delta_j=X_j-p$. For either $W_j=Y_j$ or $W_j=Z_j$, let $W=\lim W_j$. We have $p\sim W$ and $X_j\sim W_j$. Expanding the inequalities $\|p-W_j\|\le1$ and $\|X_j-W\|\le1$ gives
+\[
+2\Delta_j\cdot(W_j-p)\le\|\Delta_j\|^2\le2\Delta_j\cdot(W-p).
+\]
+Divide by $2\|\Delta_j\|$ and take the limit. Then $v_0$ is perpendicular to both $Y-p$ and $Z-p$. Write $L,S$ for the limits of $\ell_j,s_j$ divided by $\|\Delta_j\|$. These ratios are the $n,e$ components of $\Delta_j/\|\Delta_j\|$, so the limits exist. The bound $\|X_j-p\|^2\le\ell_j-2\beta s_j$ gives $L\ge2\beta S\ge0$. Since $Y\in T$, perpendicularity gives $\alpha L-\eta S=0$. By \eqref{eq:planar}, $2\beta\alpha-\eta>0$, so $L=S=0$. Thus $v_0$ is a purely transverse unit direction.
+
+If $Z\in T$, then $Z_j$ eventually lies in the neighborhood used in \eqref{eq:cross-cap}. The common cone guarantees nonnegative transverse inner product, and so $1-\|X_j-Z_j\|^2\ge c\ell_j>0$, a contradiction. If $Z\notin T$, then $Z\sim p$ implies $w_Z\ne0$. The transverse components of $\Delta_j/\|\Delta_j\|$ and of $Z_j$ belong to the fixed cone. By closedness, $v_0$ and $w_Z$ both belong to it, and $v_0\cdot w_Z=v_0\cdot(Z-p)=0$. Normalizing $w_Z$ gives an orthogonal pair excluded by the second family. This proves the claim.
+
+Choose $j$ large enough that $\operatorname{diam}T+2/j<1$ and $1/j<\operatorname{dist}(p,T)$. Then $Q=Q_j$ has diameter less than one and excludes $p$. We may also require $B=B_j$ to be disjoint from $T$ and to satisfy the claim. Write $D_1,\ldots,D_N$ for the chosen cones, with $D_1$ reserved, and $w_X$ for the transverse component of $X$. Set
+\[
+M=(H\setminus\operatorname{int}_A Q)\cup B,\qquad
+M_i=\{X\in M:w_X\in D_i\}\quad(1\le i\le N).
+\]
+Since $T\subset\operatorname{int}_A Q$, the compact set $M$ misses $T$, in particular $q$. For a unit chord of $M$ with neither endpoint equal to $p$, the claim excludes a common cone if an endpoint lies in $B$. If both endpoints lie in $H$, the first family excludes a common cone. We have $p\in M_1$, and $p$ has no unit neighbor in $M_1$. The neighbors with zero transverse component belong to $T$, and the others avoid $D_1$. Hence $M_1$ is compact and has diameter less than one. Choose $\delta>0$ with $\operatorname{diam}M_1+2\delta<1$ and set
+\[
+G_1=M_1\cup(M\cap\overline B(p,\delta)),\qquad
+G_i=M_i\setminus B(p,\delta)\quad(2\le i\le N).
+\]
+The set $G_1$ is in the closed $\delta$-neighborhood of $M_1$. Each other $G_i$ is compact, omits $p$ and has no unit chord. Thus all the $G_i$ have diameter less than one and together cover $M$.
+
+Thicken each nonempty $G_i$ within $A$, preserving diameter less than one. If $U$ is the union of the relative interiors of the thickened sets, then $M\subset U$, so $B\subset U$ and $H\setminus U\subset Q$. Take the last compact piece to be $Q\cup(F\setminus U)$. The set $Q$ has no unit chord, and a unit chord from $Q$ to $F\setminus U$ would force the latter endpoint into $B\subset U$. If $F\setminus U$ contained a unit chord, \eqref{eq:cap} would put both endpoints in the ball of radius $1/2$ centered at $m$. Unit distance forces both onto its boundary, and \eqref{eq:cap} and $\beta>0$ then give $\xi=0$ at both points. Thus both lie in $H\setminus U\subset Q$, a contradiction. The last compact piece has diameter less than one and covers $A\setminus U$. We have covered $A$ with at most $N+1$ pieces. Adding the compact remainder in $K$ described at the start of the proof gives $b(d)\le N+2$.
+\end{proof}
+
+\section{Transverse direction coverings}\label{sec:coverings}
+
+\subsection{Transverse dimensions two and three}\label{sec:orthants}
+
+The $2^k$ closed coordinate orthants of $\mathbb R^k$ cover the space. Products of corresponding coordinates in a common orthant are nonnegative. Hence $N_2\le4$ and $N_3\le8$.
+
+\subsection{Replacing the vertices of a polytope}\label{sec:replacement}
+
+\begin{lemma}\label{lem:replacement}
+Let $Q\subset\mathbb R^k$ be a bounded polytope containing the origin in its interior, given by finitely many inequalities $L(x)\le c_L$ with $L$ linear and $c_L>0$. Assign a vector $y(x)$ to each vertex $x$. Suppose $L(y(x))>0$ whenever $L(x)=c_L$, and $y(x)\cdot y(x')\ge0$ whenever the vertices $x,x'$ lie on the same equality face. Then the closed cones
+\[
+D_L=\operatorname{pos}\{y(x):x\in\operatorname{vert}Q,\ L(x)=c_L\}.
+\]
+cover the space, and any two vectors in a common cone have nonnegative inner product.
+\end{lemma}
+
+\begin{proof}
+Here $\operatorname{pos}$ denotes the nonnegative linear span. For a nonempty generating set of a cone $D_L$, the values of $L$ on the generators have a strictly positive minimum. Thus the sums of the coefficients of nonnegative representations of a convergent sequence in $D_L$ are bounded. A convergent subsequence of the coefficient vectors shows that the limit is in $D_L$. The empty generating set gives $\{0\}$. The nonnegative inner product property follows from bilinearity.
+
+For $x\in Q$ and every vertex $v$, define the continuous weights and map
+\[
+\omega_v(x)=\prod_{L:\ L(v)<c_L}\bigl(c_L-L(x)\bigr),\qquad
+f(x)=\sum_{v\in\operatorname{vert}Q}\omega_v(x)y(v),
+\]
+with the empty product equal to one. The weights are nonnegative. If $L(x)=c_L$, every vertex outside the corresponding equality face has zero weight. The face defined by all constraints active at $x$ contains a vertex $v_0$. Indeed, the face is nonempty and compact. A maximizer of the squared norm on it is extreme by strict convexity, and an extreme point of a face is extreme in $Q$. For $v_0$, each factor in the product concerns a constraint with strictly positive slack at $x$, so $\omega_{v_0}(x)>0$. Thus every constraint $L$ active at $x$ satisfies $f(x)\in D_L$ and $L(f(x))>0$.
+
+At every $x\in\partial Q$, at least one constraint is active. Its value on $(1-t)x+tf(x)$ is positive for $0\le t\le1$, so this segment avoids the origin. Radial projection identifies $\partial Q$ with the unit sphere, since every ray meets the boundary once and the resulting continuous bijection from the compact boundary is a homeomorphism. Normalizing the segment gives a homotopy from the identity of the sphere to the normalized map $f$. If the latter omitted a point, its image would lie in the punctured sphere, which contracts to a point by stereographic projection. Concatenation would give a homotopy $H$ with $H(u,0)=u$ and $H(u,1)$ constant. Set $R(ru)=H(u,1-r)$ and extend at $r=0$ by that constant. Uniform continuity of $H$ on the compact set $S^{k-1}\times[0,1]$ gives continuity at the origin, so $R$ retracts the closed ball onto the sphere. By Brouwer's fixed point theorem \cite{brouwer}, the map $x\mapsto-R(x)$ would have a fixed point. Such a point lies on the sphere, where $R(x)=x$, which is impossible. Thus the normalized map is surjective, and each direction belongs to some $D_L$.
+\end{proof}
+
+\subsection{Fifteen cones in transverse dimension four}\label{sec:transverse-four}
+
+\begin{lemma}\label{lem:cones4}
+$N_4\le15$.
+\end{lemma}
+
+\begin{proof}
+In two perpendicular planes, take unit equilateral triangles centered at the origin, with vertices $u_i,v_j$ for $i,j\in\{0,1,2\}$. Let $P$ be the convex hull of the fifteen points
+\[
+A_i=(-3u_i/2,0),\qquad B_j=(0,-3v_j/2),\qquad P_{ij}=(u_i,v_j).
+\]
+The two negative triangles contain the origin in their relative interiors. Each contains a small disk centered at zero, so their convex hull contains the orthogonal product of the two disks scaled by one half. Thus the origin is interior to $P$. The directions $(-u_i,0)$, $(0,-v_j)$ and $(u_i,v_j)$ expose $A_i,B_j,P_{ij}$ uniquely, as follows from the inner product $-1/2$ of distinct vertices of either triangle. All fifteen points are therefore vertices.
+
+Apply Lemma~\ref{lem:replacement} to the polar polytope $Q=P^\circ$. It is bounded, contains zero in its interior and is defined by $a\cdot x\le1$ for $a\in\operatorname{vert}P$. A point $x$ is a vertex of $Q$ exactly when the active normals span four dimensions. If they do not span, a sufficiently small displacement in either direction along their common orthogonal complement preserves feasibility. If they span, any feasible midpoint decomposition must satisfy the same active equations at both endpoints and is trivial. The active normals lie in the affine hyperplane $a\cdot x=1$ away from the origin, so their linear span has dimension one more than their affine span. Thus a vertex $x$ corresponds to a three-dimensional facet $F$ of $P$. Conversely, any facet has a unique supporting equation in this normalization. It suffices to assign a vector $y_F$ to each facet with $a\cdot y_F>0$ at its vertices and nonnegative inner product between the assigned vectors of facets sharing a vertex.
+
+For a supporting direction $(x,y)$, let $m=\max_i u_i\cdot x$ and $U=\max_i(-u_i)\cdot x$, with $n,V$ the corresponding quantities in the second plane. The three group support values are $3U/2,3V/2,m+n$. If $x\ne0$ and two vertices tie for the maximum on the positive triangle, $x$ points along $-u_i$ for the remaining vertex and $m=U/2$. If two vertices tie on the negative triangle, then $m=2U$, so the $A$ group cannot attain the overall maximum. The same facts hold in the other plane.
+
+A facet needs at least four vertices. If $x\ne0$ and $y=0$, the $B$ group does not attain the overall maximum. A tie on the positive triangle makes $m=U/2$, so no $P_{ij}$ can attain it. With a unique maximizer in that triangle, the $P_{ij}$ contribute at most one full row of three vertices. Thus the facet consists of $A_a$ and a full row $i\ne a$. The case $x=0$, $y\ne0$ gives $B_b$ and a full column $j\ne b$. If both $x,y$ are nonzero and both positive triangles have a tie, then $m+n=(U+V)/2<3\max(U,V)/2$, so the $P_{ij}$ contribute nothing. In the other cases they contribute at most two points. Thus the facet must contain $A_a,B_b$ and two $P_{ij}$ in a common row or column. Any contributing row differs from $a$ since $u_a\cdot x=-U<0<m$, and any contributing column differs from $b$ by the same argument.
+
+Write $w(s,t)=(s+t)/\|s+t\|$. In Table~\ref{table:triangle}, the two unit arguments make an angle of $60^\circ$ and each is at angle $30^\circ$ to $w(s,t)$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Replacement vectors for the facet types of the two-triangle polytope.}\label{table:triangle}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Vertices of facet $F$ & $y_F$ \\
+\midrule
+$A_a$ and a full row $i$ & $(w(-u_a,u_i),0)$ \\
+$B_b$ and a full column $j$ & $(0,w(-v_b,v_j))$ \\
+$A_a,B_b$ and two points in column $j$ & $(-u_a,w(-v_b,v_j))$ \\
+$A_a,B_b$ and two points in row $i$ & $(w(-u_a,u_i),-v_b)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each incidence inner product $a\cdot y_F$ is positive, since every contributing component is at angle at most $60^\circ$ to the corresponding vertex component, and at least one component contributes. Fix $P_{ij}$. An assigned vector supported in one plane makes an angle at most $30^\circ$ to the vertex component in that plane. A vector supported in both planes has unit components with deviations $(30^\circ,60^\circ)$ or $(60^\circ,30^\circ)$. Every pair involving a one-plane vector has nonnegative inner product. Two two-plane vectors of the same type have inner product at least $\cos60^\circ+\cos120^\circ=0$. For different types the lower bound is $2\cos90^\circ=0$.
+
+Fix $A_a$. The first component deviates from $-u_a$ by at most $30^\circ$, so every pair involving a one-plane vector has nonnegative inner product. For two two-plane vectors whose first components both deviate by $30^\circ$, their second components are vertices of the negative triangle, and the inner product is at least $\cos60^\circ+\cos120^\circ=0$. If the first components deviate by $30^\circ$ and $0^\circ$, the second components make an angle of at most $150^\circ$, giving $\cos30^\circ+\cos150^\circ=0$ as a lower bound. If both first components have zero deviation, the lower bound is $1-1=0$. Interchanging the planes treats $B_b$. Lemma~\ref{lem:replacement} now gives fifteen cones.
+\end{proof}
+
+\subsection{Twenty-eight cones in transverse dimension five}\label{sec:transverse-five}
+
+\begin{lemma}\label{lem:cones5}
+$N_5\le28$.
+\end{lemma}
+
+\begin{proof}
+In the five-dimensional hyperplane $\sum_{i=0}^5 x_i=0$, take the polytope $Q$ defined by the following twenty-eight constraints.
+\[
+-18\le x_i\le18,\qquad \sum_{i\in I}x_i\le24
+\quad\bigl(|I|=3,\ \{0,1\}\not\subset I\bigr).
+\]
+In this hyperplane $Q$ is bounded and contains the origin in its interior. Table~\ref{table:reps} gives orbit representatives of the vertices and their replacement vectors. Permute the two columns simultaneously within the coordinate groups $\{0,1\}$ and $\{2,3,4,5\}$. Equal coordinates within a group remain equal in the replacement vector, so the assignment is well defined.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Orbit representatives and replacement vectors for the five-dimensional zero-sum polytope.}\label{table:reps}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Vertex representative $x$ & Replacement vector $y(x)$ \\
+\midrule
+\texttt{-14 -18 8 8 8 8} & \texttt{-3 -5 2 2 2 2} \\
+\texttt{-9 -18 18 3 3 3} & \texttt{-1 -3 4 0 0 0} \\
+\texttt{-8 -8 18 14 -8 -8} & \texttt{-2 -2 5 3 -2 -2} \\
+\texttt{-3 -18 18 9 -3 -3} & \texttt{-1 -7 8 4 -2 -2} \\
+\texttt{-3 -3 18 9 -3 -18} & \texttt{0 0 3 1 0 -4} \\
+\texttt{3 -18 18 3 3 -9} & \texttt{4 -12 11 2 2 -7} \\
+\texttt{3 -9 18 3 3 -18} & \texttt{1 -2 4 1 1 -5} \\
+\texttt{8 -18 8 8 8 -14} & \texttt{2 -5 2 2 2 -3} \\
+\texttt{8 -14 8 8 8 -18} & \texttt{2 -3 2 2 2 -5} \\
+\texttt{9 -18 18 -3 -3 -3} & \texttt{7 -9 11 -3 -3 -3} \\
+\texttt{12 12 18 -6 -18 -18} & \texttt{5 5 7 -1 -8 -8} \\
+\texttt{18 18 18 -18 -18 -18} & \texttt{1 1 1 -1 -1 -1} \\
+\texttt{18 12 18 -12 -18 -18} & \texttt{16 7 17 -8 -16 -16} \\
+\texttt{18 6 18 -12 -12 -18} & \texttt{13 1 13 -8 -8 -11} \\
+\texttt{18 0 18 -12 -12 -12} & \texttt{3 0 3 -2 -2 -2} \\
+\texttt{18 -18 3 3 3 -9} & \texttt{4 -3 0 0 0 -1} \\
+\texttt{18 -18 9 -3 -3 -3} & \texttt{4 -3 2 -1 -1 -1} \\
+\texttt{18 -9 3 3 3 -18} & \texttt{4 -1 0 0 0 -3} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the sorted chamber $x_0\ge x_1$, $x_2\ge x_3\ge x_4\ge x_5$, the original constraints are equivalent to
+\[
+x_0,x_2,-x_1,-x_5\le18,\qquad
+x_0+x_2+x_3,\ x_2+x_3+x_4\le24 .
+\]
+The two triple sums are the maxima obtained by taking one index from the first group or by taking all three from the second group, respectively. Together with the four ordering inequalities this gives ten constraints. Choose any five to be equalities and adjoin the zero-sum equation. A point is a vertex exactly when its active rows and the zero-sum row together have rank six. If the rank is smaller, a small displacement in either direction along the common kernel preserves feasibility. Full rank uniquely determines the point from its active equations, so a feasible midpoint decomposition is trivial. This criterion applies to both the sorted chamber and the original polytope.
+
+The exact enumeration in Appendix~\ref{app:certificate} tests $\binom{10}{5}=252$ systems and produces the 32 vertices of the sorted chamber. Testing the rank of the active rows for the original constraints leaves the 18 representatives in the table. Sorting an original vertex within the two groups preserves its status as an original vertex and hence as a vertex of the chamber intersection. The enumeration therefore exhausts the original vertices. The group permutations produce 238 distinct vertices.
+
+For each constraint $L(x)\le c_L$, evaluate $L(y(x))$ on every vertex of its equality face and the inner product of the replacement vectors at each pair of distinct vertices of that face. Table~\ref{table:stats} gives representatives of the six face types. Appendix~\ref{app:certificate} verifies all 28 equality faces.
+
+\begin{table}[!htbp]
+\centering
+\caption{Exact verification statistics for the six types of equality faces.}\label{table:stats}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$L$ & Number of vertices & Minimum $L(y(x))$ & Minimum $y(x)\cdot y(x')$ \\
+\midrule
+$x_0$ & 44 & 1 & 0 \\
+$x_2$ & 49 & 1 & 0 \\
+$-x_0$ & 45 & 3 & 1 \\
+$-x_2$ & 43 & 1 & 0 \\
+$x_0+x_2+x_3$ & 38 & 4 & 0 \\
+$x_2+x_3+x_4$ & 48 & 4 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Lemma~\ref{lem:replacement} gives the required twenty-eight cones.
+\end{proof}
+
+\subsection{Forty-four cones in transverse dimension six}\label{sec:transverse-six}
+
+\begin{lemma}\label{lem:cones6}
+$N_6\le44$.
+\end{lemma}
+
+\begin{proof}
+Work first with the points of $S^5$ whose coordinates are all nonzero and have distinct absolute values. This set is dense since the excluded points lie on finitely many hyperplanes. For a point $x$, write $a_\ell=|x_\ell|$ and $m=\min_\ell a_\ell$. Let $i$ and $j$ be the indices of the minimum and maximum, respectively. There are $32$ even sign labels and $12$ signed half-axis labels. Even and odd refer to the parity of the number of negative signs.
+
+\begin{itemize}
+\item An even-sign point receives its own sign label if $a_j\le\sum_{\ell\ne j}a_\ell$ and otherwise the signed half-axis label of its largest coordinate.
+\item An odd-sign point receives the even label obtained by reversing the sign of its smallest coordinate if $2a_j\le\sum_\ell a_\ell-3m$ and otherwise the signed half-axis label of its largest coordinate.
+\end{itemize}
+
+\textbf{Even sign labels.} Apply the common coordinate sign changes prescribed by the label. Each point has at most one negative coordinate, and its absolute value is the minimum for that point. The inner product is nonnegative when the negative indices are the same or when both points have no negative coordinates. If only $x$ has a negative coordinate, write $x_i=-m$. The point $y$ satisfies $y_i\le\sum_{\ell\ne i}y_\ell$, since its acceptance criterion holds for its largest coordinate. Hence $x\cdot y\ge m(\sum_{\ell\ne i}y_\ell-y_i)\ge0$. If the negative indices differ, normalize each point by its own minimum absolute coordinate and write them as $(-1,b,u)$ and $(a,-1,v)$, where $u$ and $v$ have four entries each, all at least one. The odd-sign acceptance criterion gives $b\le\sum_\ell u_\ell-2$ and $a\le\sum_\ell v_\ell-2$, hence
+\[
+a+b\le \sum_\ell(u_\ell+v_\ell-1)\le u\cdot v .
+\]
+The last step follows from $(u_\ell-1)(v_\ell-1)\ge0$. The inner product is therefore nonnegative.
+
+\textbf{Half-axis labels.} Two points with the same label have the same principal index $j$ and principal sign. If one has even sign parity, its magnitudes satisfy $a_j\ge\sum_{\ell\ne j}a_\ell$. Every other magnitude of the second point is at most its principal magnitude, so the positive principal term dominates all possible negative terms. If both points have odd sign parity, the condition $2a_j>\sum_\ell a_\ell-3m$ yields $a_j>2m+\sum_{\ell\ne j}(a_\ell-m)$. For a point of sign vector $s$, use the generators
+\[
+s_j e_j,\qquad s_j e_j+s_\ell e_\ell\quad(\ell\ne j),\qquad
+h_s=2s_j e_j+\sum_{\ell\ne j}s_\ell e_\ell .
+\]
+Assign coefficient $m$ to $h_s$, coefficient $a_\ell-m$ to the two-coordinate generator for $\ell$, and the remaining principal magnitude to the half-axis generator. All coefficients are nonnegative. If at least one generator in a pair is a half-axis or two-coordinate vector, the positive principal contribution compensates for at most one negative off-axis contribution. If both are of type $h_s$, their principal signs agree. Among their other five signs an even number differ, at most four, so the inner product is at least $4+1-4=1$. Bilinearity gives a nonnegative inner product for any two points with the same half-axis label.
+
+Take the closure on the sphere of the points carrying each label. There are finitely many labels, so these closures cover the sphere. Continuity preserves the nonnegative inner products within each closed set. There are $32+12=44$ labels.
+\end{proof}
+
+Substituting the direction covering numbers from Section~\ref{sec:orthants} and Lemmas~\ref{lem:cones4}--\ref{lem:cones6} into Lemma~\ref{lem:reduction} proves Theorem~\ref{thm:bounds}.
+
+\section{Formal verification}\label{sec:formal}
+
+The accompanying formalization uses Lean 4.35.0 and Mathlib 4.35.0. The five upper bounds in Table~\ref{table:bounds} correspond to the following theorems in the namespace \texttt{BorsukFormal} in \path{BorsukFormal/Bounds.lean}.
+\begin{quote}
+\ttfamily
+borsuk\_four,\quad borsuk\_five,\quad borsuk\_six,\\
+borsuk\_seven,\quad borsuk\_eight
+\end{quote}
+Each theorem starts with a bounded set of positive diameter and gives pairwise disjoint pieces whose union is the original set and whose diameters are strictly smaller than its diameter. The formalization covers the equal-radius active-chord case and the rearrangement of the closed pieces of strictly smaller diameter. The formal dependency for Brouwer's fixed point theorem is included in the development, with upstream commit \href{https://github.com/harfe/fixed-point-theorems-lean4/commit/93a3eed3364281a9dbf9652bb52356a8db65057c}{\texttt{93a3eed}}.
+
+The Lean verification in dimension seven checks 252 active systems, the 32 extreme points of the sorted chamber, 18 orbit representatives, the 238 extreme points of the original polytope, all 28 equality faces, and the statistics in Table~\ref{table:stats}. The finite arithmetic is verified by kernel reduction, and the resulting certificate is used to prove the seven-dimensional bound.
+
+The axiom audit is in \path{AxiomAudit.lean}.\\
+Each of the five upper-bound theorems depends only on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\section*{Declaration of AI use}
+The author used 6.2Astra, 6.3Astra, and 6.2Sol in OpenAI Codex to assist with organizing and checking the proof, developing the Lean formalization, and drafting and translating the manuscript. The author is responsible for the contents of this article.
+
+\appendix
+
+\section{Exact verification of the certificate for dimension seven}\label{app:certificate}
+
+We describe the exact verification of Tables~\ref{table:reps} and~\ref{table:stats}. Let $C$ be the sorted chamber in Section~\ref{sec:transverse-five}, let $Q$ be the original polytope, and let $G$ be the group of permutations acting separately on the coordinate groups $\{0,1\}$ and $\{2,3,4,5\}$.
+
+\begin{enumerate}
+\item \textbf{Enumerate the extreme points of the sorted chamber.} Choose each set of five of the ten inequalities defining $C$, set them to equality, and adjoin the zero-sum equation. This gives $\binom{10}{5}=252$ systems. Use rational elimination and retain the systems with full-rank coefficient matrices whose solutions satisfy all the inequalities defining $C$. Removing duplicate solutions gives $32$ points. By the rank criterion in Section~\ref{sec:transverse-five}, these are exactly the extreme points of $C$.
+\item \textbf{Select representatives and expand their orbits.} At each retained point, take all active rows of $Q$ together with the zero-sum row. Keeping the points for which these rows have rank six gives the $18$ representatives in the left column of Table~\ref{table:reps}. For each pair $(v,y(v))$ in the table and each $g\in G$, set $x=gv$ and $y(x)=gy(v)$. Both columns satisfy the zero-sum condition, and within each group equal coordinates of $v$ remain equal in $y(v)$, so the assignment respects the action of the stabilizer of the representative. Removing duplicates among the points $gv$ gives the $238$ extreme points of $Q$.
+\item \textbf{Check the equality faces.} For every constraint $L(x)\le c_L$ of $Q$, select the points among these $238$ satisfying $L(x)=c_L$. Compute the integer $L(y(x))$ at every selected point and the integer $y(x)\cdot y(x')$ for each pair of distinct selected extreme points. For every face, the two minima must be strictly positive and nonnegative, respectively. Pairing a point with itself gives a squared norm, which is also nonnegative. Table~\ref{table:stats} gives the extreme-point counts and both minima for the six face types. Permutations within the coordinate groups preserve inner products and map each constraint to one of the same type, so the six types account for all $28$ equality faces.
+\end{enumerate}
+
+The Lean kernel verification of these checks is described in Section~\ref{sec:formal}.
+
+\begin{thebibliography}{9}
+\bibitem{borsuk}
+K.~Borsuk, Drei Sätze über die $n$-dimensionale euklidische Sphäre,
+\emph{Fundamenta Mathematicae} \textbf{20} (1933), 177--190.
+\href{https://doi.org/10.4064/fm-20-1-177-190}{doi:10.4064/fm-20-1-177-190}.
+
+\bibitem{brouwer}
+L.~E.~J. Brouwer, Über Abbildung von Mannigfaltigkeiten,
+\emph{Mathematische Annalen} \textbf{71} (1911), 97--115.
+\href{https://doi.org/10.1007/BF01456931}{doi:10.1007/BF01456931}.
+
+\bibitem{chalmers}
+L.~R. Chalmers, The four-dimensional Borsuk number is five or six,
+\href{https://arxiv.org/abs/2611.17375}{arXiv:2611.17375}, 2026.
+
+\bibitem{jung}
+H.~Jung, Ueber die kleinste Kugel, die eine räumliche Figur einschliesst,
+\emph{Journal für die reine und angewandte Mathematik} \textbf{123} (1901), 241--257.
+\href{https://doi.org/10.1515/crll.1901.123.241}{doi:10.1515/crll.1901.123.241}.
+
+\bibitem{lassak}
+M.~Lassak, An estimate concerning Borsuk partition problem,
+\emph{Bulletin de l'Académie Polonaise des Sciences, Série des Sciences Mathématiques}
+\textbf{30}, no.~9--10 (1982), 449--451.
+
+\bibitem{tolmachev}
+A.~Tolmachev, Novel upper bounds for Borsuk numbers from contact points and spherical partitions,
+\href{https://arxiv.org/abs/2611.16775}{arXiv:2611.16775}, 2026.
+\end{thebibliography}
+
+\end{document}

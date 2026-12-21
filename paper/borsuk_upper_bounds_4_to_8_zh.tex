@@ -1,0 +1,454 @@
+% !TeX program = lualatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,caption,enumitem}
+\usepackage[hidelinks,unicode]{hyperref}
+\setlength{\emergencystretch}{2em}
+\setlist{topsep=5pt,itemsep=4pt}
+\raggedbottom
+\captionsetup{font=small,labelfont=bf}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\renewcommand{\proofname}{证明}
+\renewcommand{\qedsymbol}{\textup{证毕}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\tablename}{表}
+\title{四至八维 Borsuk 数的上界}
+\author{Chen Zhisui}
+\date{}
+\hypersetup{pdfauthor={Chen Zhisui},pdftitle={四至八维 Borsuk 数的上界}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+我们证明四至八维的 Borsuk 数分别不超过 $6,10,17,30,46$。证明将严格缩径划分归约为低两维欧氏空间中的球面覆盖，要求同一闭块中的任意两个方向有非负内积。归约分别处理端点距球心不等与相等的活跃单位弦。七维上界所需的有限证书采用精确算术，第~\ref{sec:transverse-five}~节给出证书数据，附录说明精确核验步骤。
+\end{abstract}
+
+\section{引言}\label{sec:intro}
+
+Borsuk 划分问题 \cite{borsuk} 问的是，最少用多少个直径严格较小的子集，就能划分欧氏空间中的任意有界集。令 $b(d)$ 为对所有正直径有界集 $K\subset\mathbb R^d$ 都适用的最小整数。每个块的直径必须严格小于 $\operatorname{diam}K$。记 $B(c,R)$ 与 $\overline B(c,R)$ 分别为以 $c$ 为中心、半径为 $R$ 的开球与闭球。
+
+\begin{theorem}\label{thm:bounds}
+在四至八维，有
+\[
+b(4)\le6,\qquad b(5)\le10,\qquad b(6)\le17,\qquad b(7)\le30,\qquad b(8)\le46.
+\]
+\end{theorem}
+
+设 $N_k$ 为覆盖 $\mathbb R^k$ 的单位球面所需的最少闭块数，要求每块中任意两个向量的内积非负。引理~\ref{lem:reduction} 给出 $b(d)\le N_{d-2}+2$，第~\ref{sec:coverings}~节构造所需的球面覆盖。横向五维构造使用有限个精确算术检查，证书数据和精确核验步骤见第~\ref{sec:transverse-five}~节与附录~\ref{app:certificate}。
+
+Lassak \cite{lassak} 证明了普遍上界 $b(d)\le2^{d-1}+1$。Tolmachev \cite{tolmachev} 研究了通过 $S^{d-2}$ 的球面覆盖估计 Borsuk 数的定量归约，并给出了四至八维的上界。Chalmers \cite{chalmers} 也证明了 $b(4)\le6$。本文的引理~\ref{lem:reduction} 使用 $S^{d-3}$ 上的方向覆盖，并处理归约中可能出现的单位距离等号。
+
+\begin{table}[!htbp]
+\centering
+\caption{横向球面覆盖数与 Borsuk 数的上界。}\label{table:bounds}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$d$ & $4$ & $5$ & $6$ & $7$ & $8$ \\
+\midrule
+$N_{d-2}$ 的上界 & $4$ & $8$ & $15$ & $28$ & $44$ \\
+$b(d)$ 的上界 & $6$ & $10$ & $17$ & $30$ & $46$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+先取原集合的闭包，并将直径归一化为一，记所得紧集为 $K$。以 $X\sim Y$ 表示 $X,Y\in K$ 且 $\|X-Y\|=1$，称这样的点对为单位弦。非空紧集 $E\subset K$ 若不含单位弦，其直径便小于一，因为最大距离在 $E\times E$ 上达到。其相对闭 $\delta$ 邻域的直径至多为 $\operatorname{diam}E+2\delta$，且当 $\delta>0$ 时，相对内部包含 $E$。因此有限个严格缩径紧块可以同时小幅闭加厚。将覆盖块依次减去前面的块，解除缩放并限制回原集，即得划分。
+
+\section{预备引理}\label{sec:prelim}
+
+\begin{lemma}[球心的一般位置]\label{lem:center}
+存在 $O$ 使 $K\subset B(O,1/\sqrt2)$，并且对每个有单位邻点且满足
+\begin{equation}\label{eq:balanced}
+\max_{Y\sim p}\|Y-O\|^2=\|p-O\|^2
+\end{equation}
+的 $p\in K$，其邻向 $\{p-Y:Y\sim p\}$ 不张成 $\mathbb R^d$，且 $p-O$ 不属于 $\operatorname{conv}K$ 在 $p$ 处的外法锥。外法向 $a$ 满足 $a\cdot(X-p)\le0$ 对所有 $X\in\operatorname{conv}K$ 成立。
+\end{lemma}
+
+\begin{proof}
+首先证明，容纳 $K$ 的半径 $1/\sqrt2$ 的开球的球心构成非空开集。取最小外接球 $\overline B(c,R)$，它存在，因为最大距离关于球心连续且在无穷远趋于无穷。接触点集的凸包是紧的。确实，若某个凸组合 $\sum_i\lambda_i p_i$ 有多于 $d+1$ 个正权重，则这些正权重所对应的点之间存在非零仿射依赖 $\sum_i\mu_i p_i=0$、$\sum_i\mu_i=0$。用 $\lambda_i-t\mu_i$ 替换原系数，其中 $t=\min_{\mu_i>0}\lambda_i/\mu_i$，使至少一个原为正的系数归零，同时保持各系数非负、总和为一以及凸组合的值。反复进行后至多剩下 $d+1$ 项，因此凸包是接触点集的 $(d+1)$ 重积与闭权重单形的连续像。
+
+若 $c$ 不在接触点的凸包中，由严格分离可取单位方向 $a$ 和 $\gamma>0$，使接触点均满足 $a\cdot(X-c)\ge\gamma$。球心沿 $a$ 移动 $t>0$ 后，满足 $a\cdot(X-c)>\gamma/2$ 的点到新球心的平方距离至多为 $R^2-t\gamma+t^2$。其余点是与接触集不交的紧集，原平方距离有正余量，因此充分小的 $t$ 使总半径减小，矛盾。故 $c=\sum_{i=1}^s\lambda_i p_i$，其中 $p_i$ 是接触点且 $s\le d+1$。展开距离平方，得到 Jung 外接半径估计 \cite{jung}。
+\[
+R^2=\frac12\sum_{i,j}\lambda_i\lambda_j\|p_i-p_j\|^2
+\le\frac12\Bigl(1-\sum_i\lambda_i^2\Bigr)
+\le\frac{d}{2(d+1)}<\frac12 .
+\]
+
+令 $C=\operatorname{conv}K$。由上面的凸组合论证，$C$ 也是紧的。对 $Y\sim p$，由 $C\subset\overline B(Y,1)$ 得 $2(p-Y)\cdot(X-p)\le-\|X-p\|^2$ 对所有 $X\in C$ 成立。若 $p$ 有 $d$ 个线性无关的邻向 $p-Y_1,\ldots,p-Y_d$，它们的严格正组合构成非空开集，因为以这些向量为列的矩阵可逆。因此其中可取一个有理向量 $v$。对任意 $X\in C\setminus\{p\}$，将上述不等式按正系数相加，得 $v\cdot(X-p)<0$。故 $p$ 是 $v\cdot X$ 在 $C$ 上的唯一最大点。每个有理向量至多见证一个这样的 $p$，而有理向量可数，故有满秩邻向的点至多可数。
+
+对固定 $p$ 写 $O=p-ta$，其中 $\|a\|=1$、$t>0$。$p=O$ 时 \eqref{eq:balanced} 不成立。对 $Y\sim p$ 有 $\|Y-O\|^2-\|p-O\|^2=1-2t\,a\cdot(p-Y)$，故 \eqref{eq:balanced} 等价于
+\begin{equation}\label{eq:balance-ray}
+2t\min_{Y\sim p}a\cdot(p-Y)=1 .
+\end{equation}
+由于 $p$ 的邻点集紧，左端关于 $(a,t)$ 连续，每条射线至多有一个解。由极坐标积分，固定 $p$ 的这类球心为零测集。对上述可数个点取并，即排除满秩邻向的例外。
+
+再排除 $p-O$ 是外法向的例外。单位外法向对 $(p,a)$ 可由 $s=p+a\in\partial(C+\overline B(0,1))$ 参数化，其中 $p=P_C(s)$ 是最近点投影。因为 $\|p+a-X\|^2=1+\|p-X\|^2+2a\cdot(p-X)$，最近点确为 $p$，且沿 $a$ 再前进便离开平行体。反之，平行体是到 $C$ 的距离至多为一的集合，距离小于一的点是内点，故边界点到 $C$ 的距离为一。最近点不等式 $(s-P_C(s))\cdot(X-P_C(s))\le0$ 给出单位外法向。对两个投影点交叉使用此不等式，得 $\|P_C(s)-P_C(s')\|\le\|s-s'\|$。
+
+平行体的边界有有限个 $(d-1)$ 维 Lipschitz 参数片。将一个内点移至原点后，径向参数化为 $u\mapsto u/g(u)$，其中 $g$ 是凸体的规范函数。若凸体包含半径 $\rho>0$ 的球且包含在半径 $R_1$ 的球内，次可加性给 $|g(x)-g(y)|\le\|x-y\|/\rho$，在单位球面上又有 $g\ge1/R_1$。故径向参数化是 Lipschitz 的，再用单位球面的有限个坐标图即可。对每个参数片，考虑 Lipschitz 映射
+\[
+(s,t)\longmapsto P_C(s)-t\bigl(s-P_C(s)\bigr),\qquad 0<t<1.
+\]
+因 $p\in K\subset B(O,1/\sqrt2)$，所考察的球心均满足 $t=\|p-O\|<1$。仅保留 $P_C(s)\in K$ 的参数。条件 \eqref{eq:balance-ray} 等价于存在邻点使 $2t a\cdot(p-Y)=1$，且不存在邻点使 $2t a\cdot(p-Y)<1$。前者可在闭参数片及 $0\le t\le1$ 上用紧投影表示，后者的补集可对闭阈值 $1-1/j$ 取可数并，故参数集可测。固定片坐标后至多有一个 $t$。由 Fubini 定理和同维 Lipschitz 映射保零测性，这类球心也为零测集。在可用的球心开集中去掉两类零测例外，仍有球心可选，引理得证。
+\end{proof}
+
+\begin{lemma}[避开同块的正交对]\label{lem:rotation}
+设 $U,V\subset S^{k-1}$，$k\ge2$，且 $u\cdot v\ge0$ 对所有 $(u,v)\in U\times V$ 成立。给定有限个闭方向块，每块内的向量两两内积非负。对几乎所有共同正交变换，$U\times V$ 中的任一正交对都不会同落在一个变换后的方向块内。
+\end{lemma}
+
+\begin{proof}
+可先取 $U,V$ 的闭包。记 $W=\{(u,v)\in U\times V:u\cdot v=0\}$。对 $\theta\in[\pi/6,\pi/3]$，映射 $(u,v,\theta)\mapsto\cos\theta\,u-\sin\theta\,v$ 的像在 $S^{k-1}$ 上。所有交叉内积非负，故两像的平方距离至少为
+\[
+\|\cos\theta\,u-\cos\theta'\,u'\|^2+
+\|\sin\theta\,v-\sin\theta'\,v'\|^2 .
+\]
+展开两项，由正弦与余弦均至少为 $1/2$，以及系数差平方和为 $4\sin^2((\theta-\theta')/2)$，得此式控制 $\|u-u'\|^2+\|v-v'\|^2+|\theta-\theta'|^2$ 的固定正倍数。将 $W$ 的极大 $\epsilon$ 分离集与间距 $\epsilon$ 的角度网作积。像仍按常数倍 $\epsilon$ 分离。以各像点为心、取足够小的固定倍数 $\epsilon$ 为半径，所得球面帽两两不交，每个帽的面积下界是常数倍 $\epsilon^{k-1}$，故积集大小为 $O(\epsilon^{-(k-1)})$。这里用到 $S^m$ 上半径为 $r$ 的小帽面积与 $r^m$ 同阶，因为将帽正交投影到其中心处的切平面，投影半径与 $r$ 同阶，且逆映射的面积因子一致有界。角度网大小与 $\epsilon^{-1}$ 同阶，故分离集有 $O(\epsilon^{-(k-2)})$ 点，并由极大性构成 $\epsilon$ 网。对任一闭方向块内部的正交对可用同一估计。
+
+将一对固定单位正交向量作均匀随机正交变换，概率取自正交群的归一化 Haar 测度。第一向量的像落在指定 $O(\epsilon)$ 邻域内的概率为 $O(\epsilon^{k-1})$。给定第一向量的像后，由固定该像的正交变换下的不变性，第二向量的像均匀分布在其垂直的 $S^{k-2}$ 上，命中另一指定邻域的条件概率为 $O(\epsilon^{k-2})$。若目标球与这个垂直球面相交，以交点为心将半径加倍即可应用小帽面积界。$k=2$ 时第二项直接用概率至多一。
+
+若有正交对同落在某个变换后的方向块，则 $W$ 与该块内正交对各自的网中有一对网点在变换后相距 $O(\epsilon)$。对两张网的所有配对求和，单块的概率至多为 $O(\epsilon^{-2(k-2)}\epsilon^{2k-3})=O(\epsilon)$，对有限多个方向块取并，仍有同阶概率上界。坏变换集是紧集间闭关联的投影，故可测。令 $\epsilon\to0$ 即得结论。正交群的任一非空开集有正测度，因此也可在指定开集中同时避开有限族这样的正交对。
+\end{proof}
+
+\section{从横向覆盖到严格缩径}\label{sec:reduction}
+
+\begin{lemma}[缩径归约]\label{lem:reduction}
+对 $d\ge4$，$b(d)\le N_{d-2}+2$。
+\end{lemma}
+
+\begin{proof}
+取引理~\ref{lem:center} 的球心，平移为 $O=0$。将一个由 $N=N_{d-2}$ 个闭方向块组成的覆盖沿射线延伸为 $N$ 个含零的闭锥。设
+\[
+r=\max_{p\sim q}\min(\|p\|^2,\|q\|^2),\qquad
+A=K\cap\overline B(0,\sqrt r).
+\]
+单位弦对构成非空紧集，故最大值达到。称达到最大值的单位弦为活跃弦。每条单位弦至少有一端在 $A$，因此只需用 $N+1$ 个严格缩径紧块覆盖 $A$。在 $K$ 内作闭加厚后，相对内部之并覆盖 $A$，其补集是与 $A$ 不交的紧集，无单位弦，至多再占一块。
+
+\subsection{距离估计}\label{sec:distance}
+
+取活跃弦 $p\sim q$，令 $\|p\|^2=r\le\|q\|^2$，写
+\[
+n=q-p,\qquad m=(p+q)/2=\beta e+hn,\qquad
+e\perp n,\quad \|e\|=1,\quad \beta,h\ge0.
+\]
+这里 $n$ 为单位向量。若 $m$ 的垂直于 $n$ 的分量非零，就沿该分量选择 $e$；否则任取一个垂直于 $n$ 的单位向量 $e$。由 $p=m-n/2$、$q=m+n/2$，两端平方范数之差为 $2h$，平均值为 $\beta^2+h^2+1/4<1/2$，故 $2\beta<1$。选定横向子空间 $\{e,n\}^{\perp}$ 与 $\mathbb R^{d-2}$ 之间的一个线性等距同构，并用它将方向块和锥移至 $\{e,n\}^{\perp}$。对 $X\in A$ 写 $X=m-\xi e+zn+w$，其中 $w\perp e,n$，令 $u=1/2-|z|$。两单位球条件给出 $\|X-m\|^2+1/4+|z|\le1$，而 $\|X-m\|^2\ge z^2$，故 $u\in[0,1/2]$，且 $u=0$ 时 $\|X-m\|^2=z^2=1/4$，即 $X=p$ 或 $q$。展开截球条件 $\|X\|^2\le\|p\|^2$，得到 $\|X-m\|^2-2\beta\xi+2hz\le1/4-h$。合并得
+\begin{equation}\label{eq:cap}
+\|X-m\|^2\le\frac14+\min\{u,2\beta\xi-2h(z+1/2)\}.
+\end{equation}
+另一点 $Y$ 对应 $(\eta,z',w',v)$，其中 $v=1/2-|z'|$。写 $(t)_+=\max(t,0)$。由 \eqref{eq:cap} 和 $h(z+1/2)\ge0$，有 $E_X=1/4+u-(u-2\beta\xi)_+-\|X-m\|^2\ge0$，$E_Y$ 同理。展开 $\|X-Y\|^2$ 并代入 $2|z||z'|=1/2-u-v+2uv$，得
+\begin{equation}\label{eq:distance}
+\begin{aligned}
+1-\|X-Y\|^2={}&(u-2\beta\xi)_++(v-2\beta\eta)_++2\xi\eta-2uv\\
+ &+E_X+E_Y+2(zz'+|z||z'|)+2w\cdot w'.
+\end{aligned}
+\end{equation}
+若 $\xi,\eta\ge0$ 且 $w\cdot w'\ge0$，式 \eqref{eq:distance} 的第二行各项非负。将第一行中的 $u$ 裁至 $\min(u,2\beta\xi)$，其值减少 $(u-2\beta\xi)_+(1-2v)\ge0$。再同样裁切 $v$，两个正部均消失，且裁后乘积至多为 $4\beta^2\xi\eta$。因此
+\begin{equation}\label{eq:slack}
+1-\|X-Y\|^2\ge 2(1-4\beta^2)\xi\eta .
+\end{equation}
+
+\subsection{不等距活跃弦}\label{sec:unequal}
+
+若某条活跃弦的两端距球心不等，选该弦，则 $h>0$。由 \eqref{eq:cap}，$A\cap\{\xi\le0\}$ 在以 $m$ 为心的半径 $1/2$ 球内，球面上取等须有 $z=-1/2$，从而 $X=p$。该球内相距一的两个点必须同时在球面上，因此这顶帽没有单位弦。由紧性，帽可扩大至 $\xi\le\delta$，其中 $\delta>0$，仍严格缩径。否则取各个 $\xi\le1/j$ 中单位弦的收敛子列，就会在原帽中得到单位弦。在 $\xi\ge\delta$ 的部分，按横向分量 $w$ 所在的锥取 $N$ 个闭块。由 \eqref{eq:slack}，块内平方距离至多为 $1-2(1-4\beta^2)\delta^2<1$。加上帽即得所需覆盖。
+
+\subsection{等距活跃弦}\label{sec:equal}
+
+现在每条活跃弦的两端距球心相等。选定 $p\sim q$ 后，$h=0$。若 $p$ 有平方范数大于 $r$ 的单位邻点，则该邻点与 $p$ 形成不等距活跃弦。因此 $p$ 的所有单位邻点均在 $A$，且 $p$ 满足 \eqref{eq:balanced}。引理~\ref{lem:center} 还给出 $\beta>0$，因为 $\beta=0$ 时 $p=(p-q)/2$，而 $p-q$ 是 $\operatorname{conv}K$ 在 $p$ 处的外法向，见引理~\ref{lem:center} 证明中的单位邻向不等式。
+
+将 $p$ 的单位邻点写为 $Y=p+\alpha n-\eta e+w'$，其中 $\alpha=z'+1/2$。由 $\|Y-q\|^2=2-2\alpha\le1$ 和 $\|Y\|^2=r+1-\alpha-2\beta\eta\le r$，有 $\alpha\ge1/2$、$2\beta\eta\ge1-\alpha$。又有 $\alpha^2+\eta^2+\|w'\|^2=1$，故仅 $q$ 能有 $\alpha=1$，其余邻点均有 $\eta>0$。令 $T$ 为横向分量 $w'=0$ 的单位邻点集。它紧且含 $q$。对 $Y\in T$，
+\begin{equation}\label{eq:planar}
+\alpha^2+\eta^2=1,\qquad \eta<2\beta\alpha .
+\end{equation}
+否则 $\eta>0$，且 $p=(\beta/\eta)(p-Y)+(1/2-\beta\alpha/\eta)(p-q)$ 是外法向的非负组合，与引理~\ref{lem:center} 矛盾。由 $2\beta<1$，得 $\alpha>1/\sqrt2$。结合 $\eta\ge0$，知 $T$ 位于角长至多 $\pi/4$ 的单位圆弧上，故 $\operatorname{diam}T\le2\sin(\pi/8)<1$。
+
+令 $F=A\cap\{\xi\le0\}$，$H=A\cap\{\xi\ge0\}$。对 $X\in F$ 写 $s=-\xi$、$\ell=z+1/2$。式 \eqref{eq:cap} 给出 $\|X-p\|^2\le \ell-2\beta s$。对任意 $Y\in A$，仍以 $\alpha,\eta,w'$ 表示其相对 $p$ 的坐标。由 $(X-p)\cdot(Y-p)=\alpha\ell-\eta s+w\cdot w'$ 及 $\|Y-p\|\le1$，当 $w\cdot w'\ge0$ 时，
+\begin{equation}\label{eq:cross-cap}
+1-\|X-Y\|^2\ge (2\alpha-1)\ell+2(\beta-\eta)s .
+\end{equation}
+若 $X\ne p$，则 $\ell>0$。由于 $0\le2\beta s\le\ell$，\eqref{eq:cross-cap} 的右端是 $(2\alpha-1)\ell$ 和 $(2\alpha-\eta/\beta)\ell$ 的凸组合，权重分别为 $1-2\beta s/\ell$ 和 $2\beta s/\ell$。由 \eqref{eq:planar} 及紧性，存在 $c>0$，使两项系数在 $T$ 的某个相对于 $A$ 的邻域中均至少为 $c$。因此对 $X\in F\setminus\{p\}$，若 $Y$ 属于该邻域且 $w\cdot w'\ge0$，则 $1-\|X-Y\|^2\ge c\ell>0$。特别地，$F$ 中仅 $p$ 可与 $T$ 形成单位弦。
+
+\textbf{选择锥的方位。} 引理~\ref{lem:center} 保证存在 $a=a_e e+a_w\ne0$ 垂直于 $p$ 的所有邻向。因 $p\sim q$，$a$ 无 $n$ 分量，故 $a_w\cdot w'=a_e\eta$。若 $a_w\ne0$，$\eta\ge0$ 表明所有非零的邻点横向方向落在同一个闭半球，其极可由 $a_w$ 或其反向归一化得到。若 $a_w=0$，则 $\eta=0$，邻点只有 $q$。任一非空闭方向块都可旋进指定的开半球。取块内张成其线性包的一组向量，其和与块内每个方向都具有严格正内积，因为内积均非负，且同时为零将使该方向与自身正交。由紧性，半球条件有统一正余量。因此存在非空开集的正交变换，使一个保留锥 $D_1$ 避开 $p$ 的全部非零邻点横向方向。
+
+在这组方位中用引理~\ref{lem:rotation} 同时排除以下两族同锥正交对。所谓同锥，是指横向分量同属某个闭锥，零向量也计入每个锥。
+
+\begin{enumerate}
+\item \textbf{$H$ 中两端均非 $p,q$ 的单位弦。} 若同锥，由 $2\beta<1$ 及 \eqref{eq:slack} 得 $\xi\eta=0$，交换端点后可设 $\xi=0$。此时 \eqref{eq:distance} 的第一行化为 $u(1-2v)+(v-2\beta\eta)_+$，且 $u>0$。因所有项非负，单位距离迫使 $v=1/2$、$2\beta\eta\ge v$，并且 $E_X=E_Y=w\cdot w'=0$。因此端点分别属于
+\[
+\begin{aligned}
+P_1&=\{X\in H\setminus\{p,q\}:\xi=0,\ \|X-m\|^2=1/4\},\\
+P_2&=\{Y\in H:z'=0,\ \|Y-m\|^2=3/4\}.
+\end{aligned}
+\]
+   $P_1$ 中 $w\ne0$，因为 $\|w\|^2=1/4-z^2>0$。$P_2$ 中每点同时邻接 $p,q$，且 $w'\ne0$，否则该点属于 $T$，而 $\alpha=1/2$ 与 \eqref{eq:planar} 矛盾。对所有交叉配对，$\|X-Y\|^2=1-2w\cdot w'\le1$。因此两族的单位横向方向满足引理~\ref{lem:rotation}。选定方位后，$H\setminus\{p,q\}$ 无同锥单位弦。
+\item \textbf{$p$ 处的纯横向极限方向与 $p$ 的邻点方向。} 第一族由趋近 $p$ 的 $X_j\in A\setminus\{p\}$ 的归一化位移 $(X_j-p)/\|X_j-p\|$ 的所有纯横向极限组成。第二族由 $Y\sim p$ 且 $w'\ne0$ 的单位横向方向组成。由 $\|X_j-Y\|\le1$，有 $(X_j-p)\cdot(Y-p)\ge\|X_j-p\|^2/2$。除以 $\|X_j-p\|$ 后取极限，得所有交叉内积非负。因此也可排除这两族的同锥正交对。
+\end{enumerate}
+
+\textbf{闭块的重排。} 令 $Q_j=\{Y\in A:\operatorname{dist}(Y,T)\le1/j\}$，并置
+\[
+B_j=\{X\in F:\exists Y\in Q_j,\ X\sim Y\}.
+\]
+$B_j$ 是紧关系的投影，且每个 $B_j$ 含 $p$。若 $X$ 属于所有 $B_j$，则取见证邻点的收敛子列可得 $X\sim Y$、$Y\in T$，由 \eqref{eq:cross-cap} 得 $X=p$。故 $B_j$ 递减至 $\{p\}$，并最终包含于 $p$ 的任意邻域。
+
+断言充分大的 $j$ 使 $B_j\setminus\{p\}$ 中任一点在 $A$ 内均无同锥单位邻点。否则取 $X_j\in B_j\setminus\{p\}$、$Y_j\in Q_j$、$Z_j\in A$，使 $X_j\sim Y_j$、$X_j\sim Z_j$，且 $X_j,Z_j$ 同锥。过渡到子列，固定见证锥，并令 $X_j\to p$、$Y_j\to Y\in T$、$Z_j\to Z\in A$ 以及 $\Delta_j/\|\Delta_j\|\to v_0$，其中 $\Delta_j=X_j-p$。对 $W_j=Y_j$ 或 $Z_j$，写 $W=\lim W_j$。由 $p\sim W$、$X_j\sim W_j$ 并展开 $\|p-W_j\|\le1$ 与 $\|X_j-W\|\le1$，得到
+\[
+2\Delta_j\cdot(W_j-p)\le\|\Delta_j\|^2\le2\Delta_j\cdot(W-p).
+\]
+除以 $2\|\Delta_j\|$ 并取极限，得 $v_0$ 同时垂直于 $Y-p$ 和 $Z-p$。以 $L,S$ 记 $\ell_j,s_j$ 除以 $\|\Delta_j\|$ 的极限。这两个比值是 $\Delta_j/\|\Delta_j\|$ 的 $n,e$ 分量，故极限存在。由 $\|X_j-p\|^2\le\ell_j-2\beta s_j$ 得 $L\ge2\beta S\ge0$。由于 $Y\in T$，垂直性给出 $\alpha L-\eta S=0$，而 \eqref{eq:planar} 给出 $2\beta\alpha-\eta>0$，故 $L=S=0$。于是 $v_0$ 是纯横向单位方向。
+
+若 $Z\in T$，则 $Z_j$ 最终落在 \eqref{eq:cross-cap} 所用的近邻内，同锥又保证横向内积非负，所以 $1-\|X_j-Z_j\|^2\ge c\ell_j>0$，矛盾。若 $Z\notin T$，则由 $Z\sim p$ 知 $w_Z\ne0$。$\Delta_j/\|\Delta_j\|$ 与 $Z_j$ 的横向分量均在固定的锥内。由闭性，$v_0$ 和 $w_Z$ 也在该锥内，而 $v_0\cdot w_Z=v_0\cdot(Z-p)=0$。将 $w_Z$ 归一化即得第二族中已排除的同锥正交对。断言成立。
+
+取充分大的 $j$，使 $\operatorname{diam}T+2/j<1$ 且 $1/j<\operatorname{dist}(p,T)$，则 $Q=Q_j$ 的直径小于一且不含 $p$。同时可使 $B=B_j$ 与 $T$ 不交，且上述断言成立。记选定方位下的锥为 $D_1,\ldots,D_N$，其中 $D_1$ 是保留锥，以 $w_X$ 表示 $X$ 的横向分量。定义
+\[
+M=(H\setminus\operatorname{int}_A Q)\cup B,\qquad
+M_i=\{X\in M:w_X\in D_i\}\quad(1\le i\le N).
+\]
+因为 $T\subset\operatorname{int}_A Q$，紧集 $M$ 不含 $T$，特别地不含 $q$。对两端均非 $p$ 的单位弦，若有一端属于 $B$，上一断言排除同锥。否则两端都属于 $H$，已排除同锥。$p\in M_1$，且它在 $M_1$ 中无单位邻点，因为零横向邻点在 $T$，其余邻点方向避开 $D_1$。故 $M_1$ 是严格缩径紧块。取 $\delta>0$ 使 $\operatorname{diam}M_1+2\delta<1$，令
+\[
+G_1=M_1\cup(M\cap\overline B(p,\delta)),\qquad
+G_i=M_i\setminus B(p,\delta)\quad(2\le i\le N).
+\]
+$G_1$ 位于 $M_1$ 的闭 $\delta$ 邻域内。其余 $G_i$ 均为不含 $p$ 的紧块，无单位弦。故各 $G_i$ 均严格缩径且覆盖 $M$。
+
+在 $A$ 内对各非空 $G_i$ 作闭加厚，仍保持严格缩径。设 $U$ 为加厚块的相对内部之并，则 $M\subset U$，所以 $B\subset U$、$H\setminus U\subset Q$。最后一块取紧集 $Q\cup(F\setminus U)$。$Q$ 内没有单位弦，$Q$ 与 $F\setminus U$ 之间也没有单位弦，否则后一端属于 $B\subset U$。若 $F\setminus U$ 内有单位弦，\eqref{eq:cap} 将两端限制在以 $m$ 为心的半径 $1/2$ 球内。相距一迫使两端在球面上，再由 \eqref{eq:cap} 与 $\beta>0$ 得 $\xi=0$，故两端属于 $H\setminus U\subset Q$，矛盾。最后一块因紧而严格缩径，并覆盖 $A\setminus U$。由此 $A$ 至多用 $N+1$ 块，加入先前说明的紧余集即得 $b(d)\le N+2$。
+\end{proof}
+
+\section{横向方向覆盖}\label{sec:coverings}
+
+\subsection{横向维数二和三}\label{sec:orthants}
+
+$\mathbb R^k$ 的 $2^k$ 个闭正交象限覆盖整个空间，且同象限中对应坐标的乘积均非负。因此 $N_2\le4$、$N_3\le8$。
+
+\subsection{多面体顶点的替换}\label{sec:replacement}
+
+\begin{lemma}\label{lem:replacement}
+设 $Q\subset\mathbb R^k$ 是含原点为内点的有界多面体，由不等式 $L(x)\le c_L$ 定义，其中 $L$ 为线性泛函，$c_L>0$。对每个顶点 $x$ 指派向量 $y(x)$。若每条在 $x$ 取等的不等式均满足 $L(y(x))>0$，且任何两个同在一个等号面上的顶点均满足 $y(x)\cdot y(x')\ge0$，则下列闭锥覆盖全空间，且每个锥中任意两向量内积非负。
+\[
+D_L=\operatorname{pos}\{y(x):x\in\operatorname{vert}Q,\ L(x)=c_L\}.
+\]
+\end{lemma}
+
+\begin{proof}
+这里 $\operatorname{pos}$ 表示非负线性包。对非空生成集，$L$ 在有限个生成向量上有严格正的最小值。因此在锥中任一收敛序列的非负组合表示里，系数之和有界，取子列即知极限仍在锥内。空生成集给出 $\{0\}$。同锥内积非负由双线性得到。
+
+对 $x\in Q$ 和顶点 $v$ 定义连续权重及映射
+\[
+\omega_v(x)=\prod_{L:\ L(v)<c_L}\bigl(c_L-L(x)\bigr),\qquad
+f(x)=\sum_{v\in\operatorname{vert}Q}\omega_v(x)y(v),
+\]
+其中空积为一。权重均非负。若 $L(x)=c_L$，则每个不在该等号面上的顶点 $v$ 的权重都为零。同时在 $x$ 的所有活跃约束上取等的面含有一个顶点 $v_0$。确实，这个面非空且紧，其平方范数的最大点由严格凸性是该面的极点，因而也是 $Q$ 的顶点。对 $v_0$，乘积中出现的约束在 $x$ 处均有严格正余量，故 $\omega_{v_0}(x)>0$。因此对每个在 $x$ 处活跃的 $L$，有 $f(x)\in D_L$，且 $L(f(x))>0$。
+
+当 $x\in\partial Q$ 时至少有一条活跃约束，该约束在 $(1-t)x+tf(x)$ 上的值对 $0\le t\le1$ 为正，故这条线段避开原点。每条从原点出发的射线恰与边界相交一次，故径向投影给出从紧边界 $\partial Q$ 到单位球面的连续双射，因而是同胚。将上述线段归一化，得到从球面恒等映射到归一化的 $f$ 的同伦。若归一化的 $f$ 漏掉一点，则可在去掉这一点的球面内借助球极投影将该映射收缩到常值。拼接后得到同伦 $H$，其中 $H(u,0)=u$ 且 $H(u,1)$ 为常值。令 $R(ru)=H(u,1-r)$，并在 $r=0$ 处以该常值延拓。由于 $H$ 在紧集 $S^{k-1}\times[0,1]$ 上一致连续，延拓在原点连续，因而 $R$ 是从闭球到球面的回缩。由 Brouwer 不动点定理 \cite{brouwer}，映射 $x\mapsto-R(x)$ 应有不动点。该点位于球面上，此处 $R(x)=x$，矛盾。故归一化的 $f$ 是满射，每个方向都属于某个 $D_L$。
+\end{proof}
+
+\subsection{横向四维的十五锥}\label{sec:transverse-four}
+
+\begin{lemma}\label{lem:cones4}
+$N_4\le15$。
+\end{lemma}
+
+\begin{proof}
+在两个正交平面中分别取以原点为中心的单位正三角形，顶点记作 $u_i,v_j$，其中 $i,j\in\{0,1,2\}$。令 $P$ 为以下十五点的凸包。
+\[
+A_i=(-3u_i/2,0),\qquad B_j=(0,-3v_j/2),\qquad P_{ij}=(u_i,v_j).
+\]
+两个负三角形均以原点为相对内点。它们各含一个小圆盘，故两三角形的凸包包含这两个圆盘各缩小一半后的正交直积，原点在 $P$ 内部。方向 $(-u_i,0)$、$(0,-v_j)$ 和 $(u_i,v_j)$ 分别唯一支撑 $A_i,B_j,P_{ij}$，可由同一三角形异顶点内积为 $-1/2$ 直接验证。因此十五点皆为顶点。
+
+对极多面体 $Q=P^\circ$ 使用引理~\ref{lem:replacement}。它由 $a\cdot x\le1$（$a\in\operatorname{vert}P$）定义，有界且含原点为内点。$x$ 是 $Q$ 的顶点当且仅当活跃约束的法向张成四维。若不张成，可沿共同垂直方向向两侧微移而保持可行。若张成，则任何中点分解的两端都须满足相同的活跃等式，因而相等。这些法向在不经过原点的超平面 $a\cdot x=1$ 中，线性维数恰比仿射维数多一，故顶点 $x$ 对应三维刻面 $F$。反之，任一刻面可唯一归一化为这样的支撑等式。于是只需给每个刻面 $F$ 指派 $y_F$，满足 $a\cdot y_F>0$ 对 $F$ 的每个顶点 $a$ 成立，且有共同顶点的刻面所指派的向量两两内积非负。
+
+对于支撑方向 $(x,y)$，记 $m=\max_i u_i\cdot x$、$U=\max_i(-u_i)\cdot x$，另一平面的相应量为 $n,V$。三组支撑值是 $3U/2,3V/2,m+n$。若 $x\ne0$ 且正三角形的最大值有两个，则 $x$ 沿剩下的 $-u_i$，有 $m=U/2$。若负三角形的最大值有两个，则 $m=2U$，所以 $A$ 组无法取得总体最大值。另一平面同理。
+
+刻面至少有四个顶点。若 $x\ne0,y=0$，$B$ 组不取等。若正三角形并列，$m=U/2$ 使整组 $P_{ij}$ 不取等，否则 $P_{ij}$ 至多贡献一整行的三个点。因此刻面只能是 $A_a$ 与一整行 $i\ne a$。当 $x=0,y\ne0$ 时相应为 $B_b$ 与一整列 $j\ne b$。若 $x,y\ne0$，两个平面均出现正三角形并列时，$m+n=(U+V)/2<3\max(U,V)/2$，$P_{ij}$ 不取等。其余情形 $P_{ij}$ 至多贡献两个点，故刻面必须含 $A_a,B_b$ 及同行或同列的两个 $P_{ij}$。贡献的行号均不同于 $a$，列号均不同于 $b$，因为 $u_a\cdot x=-U<0<m$，另一平面同理。
+
+写 $w(s,t)=(s+t)/\|s+t\|$。表~\ref{table:triangle} 中它所取的两单位向量夹角均为 $60^\circ$，故分别偏离 $w(s,t)$ 为 $30^\circ$。
+
+\begin{table}[!htbp]
+\centering
+\caption{双三角形多面体各类刻面的替换向量。}\label{table:triangle}
+\begin{tabular}{@{}ll@{}}
+\toprule
+刻面 $F$ 的顶点 & $y_F$ \\
+\midrule
+$A_a$ 与完整一行 $i$ & $(w(-u_a,u_i),0)$ \\
+$B_b$ 与完整一列 $j$ & $(0,w(-v_b,v_j))$ \\
+$A_a,B_b$ 与同列 $j$ 的两点 & $(-u_a,w(-v_b,v_j))$ \\
+$A_a,B_b$ 与同行 $i$ 的两点 & $(w(-u_a,u_i),-v_b)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+每个关联内积 $a\cdot y_F$ 为正，因为有贡献的分量与相应顶点分量夹角至多 $60^\circ$，且至少有一个分量有贡献。固定 $P_{ij}$，单平面射线在其平面的偏角至多 $30^\circ$，双平面射线的两偏角为 $(30^\circ,60^\circ)$ 或 $(60^\circ,30^\circ)$，且两分量均为单位向量。有单平面射线的配对内积非负。两条双平面射线同型时内积至少为 $\cos60^\circ+\cos120^\circ=0$，异型时至少为 $2\cos90^\circ=0$。
+
+固定 $A_a$，第一分量偏离 $-u_a$ 至多 $30^\circ$，故有单平面射线的配对内积非负。对两条双平面射线，若第一分量均偏 $30^\circ$，第二分量均为负三角形顶点，内积至少为 $\cos60^\circ+\cos120^\circ=0$。若第一分量分别偏 $30^\circ,0^\circ$，第二分量的夹角至多为 $150^\circ$，内积至少为 $\cos30^\circ+\cos150^\circ=0$。若第一分量均偏 $0^\circ$，内积至少为 $1-1=0$。对 $B_b$ 交换两个平面即可。由引理~\ref{lem:replacement} 得十五锥。
+\end{proof}
+
+\subsection{横向五维的二十八锥}\label{sec:transverse-five}
+
+\begin{lemma}\label{lem:cones5}
+$N_5\le28$。
+\end{lemma}
+
+\begin{proof}
+在 $\sum_{i=0}^5 x_i=0$ 的五维超平面内，取多面体 $Q$ 由下列二十八条约束定义。
+\[
+-18\le x_i\le18,\qquad \sum_{i\in I}x_i\le24
+\quad\bigl(|I|=3,\ \{0,1\}\not\subset I\bigr).
+\]
+在该五维超平面中，$Q$ 有界且含原点为内点。表~\ref{table:reps} 给出顶点轨道代表及其替换向量。分别在坐标组 $\{0,1\}$ 与 $\{2,3,4,5\}$ 内同步置换两列。相等的组内坐标在替换向量中仍相等，故指派与置换选择无关。
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{五维零和多面体的轨道代表与替换向量。}\label{table:reps}
+\begin{tabular}{@{}ll@{}}
+\toprule
+顶点代表 $x$ & 替换方向 $y(x)$ \\
+\midrule
+\texttt{-14 -18 8 8 8 8} & \texttt{-3 -5 2 2 2 2} \\
+\texttt{-9 -18 18 3 3 3} & \texttt{-1 -3 4 0 0 0} \\
+\texttt{-8 -8 18 14 -8 -8} & \texttt{-2 -2 5 3 -2 -2} \\
+\texttt{-3 -18 18 9 -3 -3} & \texttt{-1 -7 8 4 -2 -2} \\
+\texttt{-3 -3 18 9 -3 -18} & \texttt{0 0 3 1 0 -4} \\
+\texttt{3 -18 18 3 3 -9} & \texttt{4 -12 11 2 2 -7} \\
+\texttt{3 -9 18 3 3 -18} & \texttt{1 -2 4 1 1 -5} \\
+\texttt{8 -18 8 8 8 -14} & \texttt{2 -5 2 2 2 -3} \\
+\texttt{8 -14 8 8 8 -18} & \texttt{2 -3 2 2 2 -5} \\
+\texttt{9 -18 18 -3 -3 -3} & \texttt{7 -9 11 -3 -3 -3} \\
+\texttt{12 12 18 -6 -18 -18} & \texttt{5 5 7 -1 -8 -8} \\
+\texttt{18 18 18 -18 -18 -18} & \texttt{1 1 1 -1 -1 -1} \\
+\texttt{18 12 18 -12 -18 -18} & \texttt{16 7 17 -8 -16 -16} \\
+\texttt{18 6 18 -12 -12 -18} & \texttt{13 1 13 -8 -8 -11} \\
+\texttt{18 0 18 -12 -12 -12} & \texttt{3 0 3 -2 -2 -2} \\
+\texttt{18 -18 3 3 3 -9} & \texttt{4 -3 0 0 0 -1} \\
+\texttt{18 -18 9 -3 -3 -3} & \texttt{4 -3 2 -1 -1 -1} \\
+\texttt{18 -9 3 3 3 -18} & \texttt{4 -1 0 0 0 -3} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+在排序室 $x_0\ge x_1$、$x_2\ge x_3\ge x_4\ge x_5$ 中，原约束等价于保留
+\[
+x_0,x_2,-x_1,-x_5\le18,\qquad
+x_0+x_2+x_3,\ x_2+x_3+x_4\le24 .
+\]
+两条三项和分别对应取第一组一个指标或完全取自第二组时的最大值。加上四条排序约束后，对十条约束任取五条取等，与零和方程联立。顶点恰是活跃行与零和行合计秩为六的点。若秩不足，可沿公共核向两侧微移而保持全部约束。若满秩，活跃等式将唯一确定该点，因而它不能表示为两个不同可行点的中点。该判据同时适用于排序室与原多面体。
+
+附录~\ref{app:certificate} 的精确枚举在 $\binom{10}{5}=252$ 个方程组中给出排序室的 32 个顶点，再用原约束的活跃行筛出表中 18 个代表。任一原顶点组内排序后仍是原顶点，且仍是排序室交集的顶点，故枚举穷尽。组内置换后共 238 个顶点。
+
+对每条约束 $L(x)\le c_L$，计算等号面上所有顶点的 $L(y(x))$ 和所有不同顶点对应向量间的内积。表~\ref{table:stats} 给出六类等号面的代表，附录~\ref{app:certificate} 核验全部 28 个等号面。
+
+\begin{table}[!htbp]
+\centering
+\caption{六类等号面的精确核验结果。}\label{table:stats}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$L$ & 顶点数 & 最小 $L(y(x))$ & 最小 $y(x)\cdot y(x')$ \\
+\midrule
+$x_0$ & 44 & 1 & 0 \\
+$x_2$ & 49 & 1 & 0 \\
+$-x_0$ & 45 & 3 & 1 \\
+$-x_2$ & 43 & 1 & 0 \\
+$x_0+x_2+x_3$ & 38 & 4 & 0 \\
+$x_2+x_3+x_4$ & 48 & 4 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+由引理~\ref{lem:replacement} 得二十八锥。
+\end{proof}
+
+\subsection{横向六维的四十四锥}\label{sec:transverse-six}
+
+\begin{lemma}\label{lem:cones6}
+$N_6\le44$。
+\end{lemma}
+
+\begin{proof}
+先考虑 $S^5$ 上所有坐标非零且绝对值互异的点。排除的点只在有限个超平面上，故该子集稠密。对点 $x$，写 $a_\ell=|x_\ell|$、$m=\min_\ell a_\ell$，最小位为 $i$，最大位为 $j$。标签共有 $32$ 个偶符号标签和 $12$ 个带号半轴标签。偶、奇指负号个数的奇偶。
+
+\begin{itemize}
+\item 偶符号点若 $a_j\le\sum_{\ell\ne j}a_\ell$，取本符号标签，否则取最大坐标的带号半轴标签。
+\item 奇符号点若 $2a_j\le\sum_\ell a_\ell-3m$，取翻转最小位符号后的偶符号标签，否则取最大坐标的带号半轴标签。
+\end{itemize}
+
+\textbf{偶符号标签。} 按标签统一变号后，每点至多有一个负坐标，且它的模长是本点最小模长。负位相同或两点都非负时，内积非负。若仅 $x$ 有负位 $i$，写 $x_i=-m$。另一点 $y$ 满足 $y_i\le\sum_{\ell\ne i}y_\ell$，因为入选条件对最大位成立。于是 $x\cdot y\ge m(\sum_{\ell\ne i}y_\ell-y_i)\ge0$。若负位不同，分别按最小模长归一化，写为 $(-1,b,u)$、$(a,-1,v)$，其中 $u_\ell,v_\ell\ge1$，各有四项。奇符号条件给 $b\le\sum_\ell u_\ell-2$ 和 $a\le\sum_\ell v_\ell-2$，故
+\[
+a+b\le \sum_\ell(u_\ell+v_\ell-1)\le u\cdot v .
+\]
+最后一步来自 $(u_\ell-1)(v_\ell-1)\ge0$。所以两点内积非负。
+
+\textbf{半轴标签。} 两点有相同的主位 $j$ 和主位符号。若其中一点为偶符号，它满足 $a_j\ge\sum_{\ell\ne j}a_\ell$，且另一点每个分量模长不超过其主位模长，所以主位的正贡献足以抵消其余各位可能的负贡献。若两点均为奇符号，条件 $2a_j>\sum_\ell a_\ell-3m$ 给出 $a_j>2m+\sum_{\ell\ne j}(a_\ell-m)$。设 $s$ 为该点的符号向量。将点表示为以下生成向量的非负组合。
+\[
+s_j e_j,\qquad s_j e_j+s_\ell e_\ell\quad(\ell\ne j),\qquad
+h_s=2s_j e_j+\sum_{\ell\ne j}s_\ell e_\ell .
+\]
+给 $h_s$ 系数 $m$，给双坐标向量系数 $a_\ell-m$，主位余量给半轴向量。若生成向量配对中至少有一条为半轴向量或双坐标向量，则主位的正贡献足以抵消至多一个非主位的负贡献。若两条均为 $h_s$ 型，它们的主位同号，其余五位相异的个数为偶数，至多为四，故内积至少为 $4+1-4=1$。由双线性，同一半轴标签内的点两两内积非负。
+
+各标签分别取球面闭包。由于标签有限，闭包覆盖球面，且块内内积非负由连续性保留。标签总数为 $32+12=44$。
+\end{proof}
+
+将第~\ref{sec:orthants}~节及引理 \ref{lem:cones4}--\ref{lem:cones6} 的方向覆盖数代入引理~\ref{lem:reduction}，即得定理~\ref{thm:bounds}。
+
+\section{形式化核验}\label{sec:formal}
+
+配套形式化工程使用 Lean 4.35.0 与 Mathlib 4.35.0。表~\ref{table:bounds} 中的五个上界分别对应以下定理，均在 \path{BorsukFormal/Bounds.lean} 的 \texttt{BorsukFormal} 命名空间下。
+\begin{quote}
+\ttfamily
+borsuk\_four,\quad borsuk\_five,\quad borsuk\_six,\\
+borsuk\_seven,\quad borsuk\_eight
+\end{quote}
+每个定理都从有界且直径为正的点集出发，给出两两不交、并集为原集、且直径均严格小于原集直径的块。形式化覆盖等距活跃弦分支及严格缩径闭块的重排。Brouwer 不动点定理的形式化依赖随工程附带，所用上游提交为 \href{https://github.com/harfe/fixed-point-theorems-lean4/commit/93a3eed3364281a9dbf9652bb52356a8db65057c}{\texttt{93a3eed}}。
+
+七维的 Lean 核验检查 252 组活跃方程、排序室的 32 个极点、18 个轨道代表、原多面体的 238 个极点、全部 28 个等号面及表~\ref{table:stats} 的统计。有限算术通过 Lean 内核归约核验，其结果用于证明七维上界。
+
+公理审计入口为 \path{AxiomAudit.lean}。\\
+五个上界定理均只依赖 \texttt{propext}、\texttt{Classical.choice} 和 \texttt{Quot.sound}。
+
+\section*{AI 使用声明}
+作者使用了 OpenAI Codex 中的 6.2Astra、6.3Astra 和 6.2Sol，以协助整理和核查证明、进行 Lean 形式化，以及撰写和翻译稿件。作者对本文内容负责。
+
+\appendix
+
+\section{七维证书的精确核验}\label{app:certificate}
+
+以下给出表~\ref{table:reps} 和表~\ref{table:stats} 的精确核验步骤。记 $C$ 为第~\ref{sec:transverse-five}~节的排序室，$Q$ 为原多面体。令 $G$ 为分别置换坐标组 $\{0,1\}$ 和 $\{2,3,4,5\}$ 的群。
+
+\begin{enumerate}
+\item \textbf{枚举排序室的极点。} 枚举 $C$ 的十条不等式的所有五元子集，将所选不等式取等并附加零和方程，共得 $\binom{10}{5}=252$ 个方程组。在有理数域上消元，保留系数矩阵满秩且解满足 $C$ 的全部不等式的系统。对解去重得到 $32$ 个点。由第~\ref{sec:transverse-five}~节的秩判据，这些点恰为 $C$ 的极点。
+\item \textbf{筛选并展开轨道。} 对每个已保留的点，取 $Q$ 的全部活跃行与零和行。保留合计秩为六的点，得到表~\ref{table:reps} 左列的 $18$ 个代表。记表中一对向量为 $(v,y(v))$，对每个 $g\in G$，令 $x=gv$，$y(x)=gy(v)$。两列各自满足零和条件，且在同一组内，$v$ 的相等坐标在 $y(v)$ 中仍相等，所以该指派与代表点的稳定子作用相容。对 $gv$ 去重得到 $238$ 个点，即 $Q$ 的全部极点。
+\item \textbf{核验等号面。} 对 $Q$ 的每条约束 $L(x)\le c_L$，从上述 $238$ 个点中取出满足 $L(x)=c_L$ 的点。逐点计算整数 $L(y(x))$，并对每对不同极点 $x,x'$ 计算整数 $y(x)\cdot y(x')$。逐面取最小值，分别核验严格为正和非负。相同极点的配对给出平方范数，也非负。表~\ref{table:stats} 报告了六类等号面的极点数与两个最小值。组内置换保持内积，并将每条约束映到同类约束，因此六类统计涵盖全部 $28$ 个等号面。
+\end{enumerate}
+
+这些检查的 Lean 内核核验见第~\ref{sec:formal}~节。
+
+\begin{thebibliography}{9}
+\bibitem{borsuk}
+K.~Borsuk, Drei Sätze über die $n$-dimensionale euklidische Sphäre,
+\emph{Fundamenta Mathematicae} \textbf{20} (1933), 177--190.
+\href{https://doi.org/10.4064/fm-20-1-177-190}{doi:10.4064/fm-20-1-177-190}.
+
+\bibitem{brouwer}
+L.~E.~J. Brouwer, Über Abbildung von Mannigfaltigkeiten,
+\emph{Mathematische Annalen} \textbf{71} (1911), 97--115.
+\href{https://doi.org/10.1007/BF01456931}{doi:10.1007/BF01456931}.
+
+\bibitem{chalmers}
+L.~R. Chalmers, The four-dimensional Borsuk number is five or six,
+\href{https://arxiv.org/abs/2611.17375}{arXiv:2611.17375}, 2026.
+
+\bibitem{jung}
+H.~Jung, Ueber die kleinste Kugel, die eine räumliche Figur einschliesst,
+\emph{Journal für die reine und angewandte Mathematik} \textbf{123} (1901), 241--257.
+\href{https://doi.org/10.1515/crll.1901.123.241}{doi:10.1515/crll.1901.123.241}.
+
+\bibitem{lassak}
+M.~Lassak, An estimate concerning Borsuk partition problem,
+\emph{Bulletin de l'Académie Polonaise des Sciences, Série des Sciences Mathématiques}
+\textbf{30}, no.~9--10 (1982), 449--451.
+
+\bibitem{tolmachev}
+A.~Tolmachev, Novel upper bounds for Borsuk numbers from contact points and spherical partitions,
+\href{https://arxiv.org/abs/2611.16775}{arXiv:2611.16775}, 2026.
+\end{thebibliography}
+
+\end{document}
