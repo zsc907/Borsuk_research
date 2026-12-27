@@ -28,3 +28,7 @@ import BorsukFormal
 #print axioms BorsukFormal.SevenCertificate.all_faces_positive
 #print axioms BorsukFormal.SevenCertificate.all_faces_acute
 #print axioms BorsukFormal.SevenCertificate.appendix_face_statistics
+
+-- Four-dimensional cospherical five-part theorem.
+#print axioms BorsukFormal.Cospherical.compactCover_of_cospherical_diameterEndpoints
+#print axioms BorsukFormal.Cospherical.strictPartition_of_bounded_cospherical

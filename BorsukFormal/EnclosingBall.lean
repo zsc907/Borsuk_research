@@ -17,7 +17,8 @@ namespace BorsukFormal
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-private theorem weighted_sqDist {ι : Type*} [Fintype ι] (w : ι → ℝ) (z : ι → E)
+/-- Quadratic expansion of the weighted squared distances to one point. -/
+theorem weighted_sqDist {ι : Type*} [Fintype ι] (w : ι → ℝ) (z : ι → E)
     (hw : ∑ i, w i = 1) (x : E) :
     ∑ i, w i * ‖z i - x‖ ^ 2 =
       (∑ i, w i * ‖z i‖ ^ 2) - 2 * ⟪∑ i, w i • z i, x⟫ + ‖x‖ ^ 2 := by

@@ -1,6 +1,6 @@
 module
 
-public import BorsukFormal.EqualChordLimits
+public import BorsukFormal.NeighborTransfer
 public import BorsukFormal.ReservedCone
 
 @[expose] public section

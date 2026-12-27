@@ -10,3 +10,4 @@ public import BorsukFormal.Reduction
 public import BorsukFormal.PolytopeCones
 public import BorsukFormal.Bounds
 public import BorsukFormal.SevenStatistics
+public import BorsukFormal.Cospherical

@@ -1,0 +1,658 @@
+% !TeX program = lualatex
+% Compile twice with LuaLaTeX to resolve references.
+% Supplementary-file links are relative to the source and PDF location.
+\documentclass[UTF8,a4paper,zihao=-4,fontset=fandol]{ctexart}
+\usepackage[top=25mm,bottom=25mm,left=25mm,right=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,tabularx,caption}
+\usepackage{enumitem}
+\usepackage[obeyspaces]{xurl}
+\usepackage{xcolor}
+\usepackage[unicode,bookmarksnumbered,colorlinks,allcolors=black]{hyperref}
+\definecolor{PaperURL}{HTML}{254F70}
+\hypersetup{urlcolor=PaperURL}
+
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\linespread{1.12}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0.22em plus 0.06em minus 0.05em}
+\setlist{leftmargin=2.4em,itemsep=0.15em,topsep=0.35em,parsep=0pt,partopsep=0pt}
+\captionsetup[table]{labelsep=quad,font=small}
+\ctexset{
+  section = {name={},number=\arabic{section},format=\Large\bfseries},
+  subsection = {name={},number=\thesection.\arabic{subsection},format=\large\bfseries},
+}
+\renewcommand{\abstractname}{Abstract}
+\renewcommand{\proofname}{Proof}
+\renewcommand{\qedsymbol}{\textnormal{\small QED}}
+\renewcommand{\refname}{References}
+\renewcommand{\tablename}{Table}
+\newtheoremstyle{paper}{0.7\baselineskip}{0.5\baselineskip}{\normalfont}
+  {0pt}{\bfseries}{.}{0.55em}{\thmname{#1}\thmnumber{~#2}\thmnote{~(#3)}}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\urlstyle{tt}
+\DeclareRobustCommand{\LeanName}[1]{\nolinkurl{#1}}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \newpage
+  \begin{center}
+    {\LARGE\bfseries\@title\par}%
+    \vspace{0.65em}%
+    {\large\@author\par}%
+  \end{center}%
+  \vspace{0.6em}%
+}
+\makeatother
+
+\title{Borsuk's Five-Part Theorem for Cospherical Sets in Four Dimensions}
+\author{Chen Zhisui}
+\date{}
+\hypersetup{pdftitle={Borsuk's Five-Part Theorem for Cospherical Sets in Four Dimensions},pdfsubject={The four-dimensional Borsuk problem and cospherical sets},pdfauthor={Chen Zhisui}}
+
+\begin{document}
+\pagestyle{myheadings}
+\markboth{Borsuk's Five-Part Theorem for Cospherical Sets in Four Dimensions}{Borsuk's Five-Part Theorem for Cospherical Sets in Four Dimensions}
+\maketitle
+\begin{abstract}
+We prove that if all endpoints of diametral pairs of a compact set of positive diameter in \(\mathbb{R}^4\) lie on a common sphere, then the set can be covered by at most five compact sets of strictly smaller diameter. It follows that every bounded cospherical set of positive diameter can be partitioned into at most five parts of strictly smaller diameter. The proof divides into cases according to the normalized radius of the sphere. At intermediate radii, the finite case uses chord coordinates and quadrant recoloring. The compact case reduces to the finite case by a closed-quadrant lemma and a minimal counterexample. In the critical equilateral case, a sign comparison rules out the coexistence of two alternating paths. The vertices of a regular four-dimensional simplex show that the bound of five is sharp.
+
+\end{abstract}
+
+\section{Introduction and main theorem}\label{sec:1}
+
+Borsuk~\cite{borsuk1933} asked whether every bounded set of positive diameter in \(\mathbb{R}^d\) can be partitioned into at most \(d+1\) parts of strictly smaller diameter. Chalmers~\cite[\S\,5]{chalmers2026} further asked whether a compact set of diameter \(1\) on a sphere in \(\mathbb R^4\) of radius \(R\le 1/\sqrt2\) could require six parts. We establish the upper bound of five for spheres of arbitrary radius and require only the endpoints of diametral pairs to be cospherical.
+
+\subsection{Main results}\label{sec:1.1}
+
+We call \(X\subset\mathbb R^4\) \textbf{cospherical} if there exist \(O\in\mathbb R^4\) and \(R>0\) such that \(X\subset\{x:\|x-O\|=R\}\). For a set of diameter \(\Delta>0\), two points at distance \(\Delta\) form a \textbf{diametral pair}. We denote the set of endpoints of such pairs by
+\[
+E_X=\{x\in X:\exists y\in X,\ \|x-y\|=\Delta\}.
+\]
+
+\begin{theorem}[Cospherical endpoints of diametral pairs]\label{thm:endpoints}
+Let \(X\subset\mathbb R^4\) be a compact set of positive diameter. If \(E_X\) is cospherical, then there is an integer \(1\le k\le5\) and there are compact sets \(C_1,\ldots,C_k\subset X\) such that
+\[
+X=\bigcup_{i=1}^k C_i,\qquad
+\operatorname{diam}C_i<\operatorname{diam}X\quad (1\le i\le k).
+\]
+\end{theorem}
+
+\begin{corollary}[Five-part partition of cospherical sets]\label{cor:bounded}
+Every bounded cospherical set of positive diameter in \(\mathbb R^4\) can be partitioned into at most five parts, each of diameter strictly less than the diameter of the original set. This upper bound is sharp.
+\end{corollary}
+
+\subsection{Notation and proof structure}\label{sec:1.2}
+
+We rescale the original set to have diameter \(1\). We write \(x\sim y\) for \(\|x-y\|=1\) and set \(N(p)=\{x\in X:x\sim p\}\). A compact subset of \(X\) has diameter strictly less than \(1\) exactly when it contains no diametral pair of the ambient set, since the distance attains its maximum on the Cartesian square of a compact set. If a compact piece \(C\) has diameter at most \(1-\gamma\), then its closed \(\rho\)-neighborhood in \(X\) still has strictly smaller diameter when \(2\rho<\gamma\), and its relative interior contains \(C\). Thus a five-coloring of the diameter graph of a finite set gives a partition into at most five parts of strictly smaller diameter. A compact cover can also be made into a partition by taking \(C_i\setminus\bigcup_{j<i}C_j\) in order and discarding empty pieces.
+
+We first treat compact sets that are themselves cospherical. Let \(s\) denote the squared radius of the sphere containing the set after normalization. The existence of a unit chord implies \(s\ge1/4\). Section~\ref{sec:2} treats \(s<3/10\) and \(s\ge1/2\). Section~\ref{sec:3} proves the finite-set result for intermediate radii, and Sections 4--6 treat compact sets in the same range. Section~\ref{sec:7} completes the extension to diametral endpoints.
+
+\section{Small and large radii}\label{sec:2}
+
+\subsection{\texorpdfstring{\(1/4\le s<3/10\)}{1/4 ≤ s < 3/10}}\label{sec:2.1}
+
+Move the center of the sphere to the origin and embed \(\mathbb R^4\) isometrically into \(\{x\in\mathbb R^5:\sum_i x_i=0\}\). Take the five closed cones indexed by a maximal coordinate, including all indices in the event of a tie. Suppose that \(x,y\) belong to the same cone, with their maximum in coordinate \(i\), and let \(u=x+y,\ v=x-y\). Since \(x_i-x_j,y_i-y_j\ge0\), we have \((v_i-v_j)^2\le(u_i-u_j)^2\). Sum over \(j\). The coordinates of both vectors sum to zero and \(u_i^2\le4\sum_{j\ne i}u_j^2\), so
+\[
+\|v\|^2\le\|v\|^2+5v_i^2\le\|u\|^2+5u_i^2\le5\|u\|^2.
+\]
+
+Substituting the parallelogram identity \(\|u\|^2+\|v\|^2=4s\) gives \(\|v\|^2\le10s/3<1\). Intersecting the original set with the five cones yields five pieces of strictly smaller diameter.
+
+\subsection{\texorpdfstring{\(s\ge1/2\)}{s ≥ 1/2}}\label{sec:2.2}
+
+Again take the center of the sphere as the origin. By Carathéodory's theorem, \(\operatorname{conv}X\) is the image of the product of \(X^5\) with the four-dimensional simplex of weights under the convex-combination map, and is therefore compact. Let \(m\) be its point nearest the origin. The inner product of any two points is at least \(s-1/2\ge0\), and the squared norm of any convex combination is at least the sum of its positive diagonal terms, so \(m\ne0\). Write \(M=|m|\) and \(e=m/M\). Taking the right derivative of the squared norm along the segment \(m+t(x-m)\) at \(t=0\) gives \(m\cdot(x-m)\ge0\), or \(e\cdot x\ge M\). In any convex combination representing \(m\), the weighted average of the values of \(e\cdot x\) is \(M\). Thus all points with positive weights lie in the supporting hyperplane \(e\cdot x=M\). By Carathéodory's theorem in this three-dimensional hyperplane, take at most four support points \(x_i\) and positive weights \(\alpha_i\) summing to \(1\) such that \(m=\sum_i\alpha_i x_i\). Fix any support point \(x_i\), expand the squared distances, and omit the zero term \(j=i\) from the upper bound to obtain
+\[
+2(s-M^2)=2s-2x_i\cdot m
+ =\sum_j\alpha_j|x_i-x_j|^2\le 1-\alpha_i.
+\]
+
+A largest weight satisfies \(\alpha_i\ge1/4\), so \(M^2\ge s-3/8\). In the equality case, the preceding inequality gives \(\alpha_i\le1/4\) for each \(i\), so there are exactly four weights and all are \(1/4\). The squared-distance bound is then an equality at each support point, giving \(\sum_{j\ne i}\alpha_j(1-|x_i-x_j|^2)=0\). All terms are nonnegative and the weights are positive, so \(\lVert x_i-x_j\rVert=1\) for every pair \(i\ne j\).
+
+If \(x\sim y\), let \(d=x-y\), \(b=(x+y)/2\), and \(z=|e\cdot d|\). From \(|d|=1\) and \(|x|^2=|y|^2=s\) we obtain \(b\perp d\) and \(|b|^2=s-1/4\). Since \(e\cdot x,e\cdot y\ge M\), we also have \(e\cdot b=\min(e\cdot x,e\cdot y)+z/2\ge M+z/2\). The squared norm of the projection of \(e\) onto \(d^\perp\) is \(1-z^2\), so the Cauchy--Schwarz inequality gives
+\[
+M+z/2
+ \le e\cdot b\le \sqrt{s-1/4}\sqrt{1-z^2}.
+\]
+
+Set \(T=(\sqrt6-\sqrt2)/4\) and \(M_0=\sqrt2/4\). From \(M^2\ge s-3/8\ge1/8\) we get \(M\ge M_0\), and \((M_0+T/2)^2=\tfrac14(1-T^2)\). If \(z\ge T\), then \(M+T/2\le M+z/2\) and \(1-z^2\le1-T^2\), so \((M+T/2)^2\le(s-1/4)(1-T^2)\). Subtracting the critical equality and rearranging gives
+\[
+\bigl(M^2-(s-3/8)\bigr)+T(M-M_0)+T^2(s-1/2)\le0.
+\]
+
+All three terms are nonnegative. If \(s>1/2\) or \(M^2>s-3/8\), at least one is strictly positive, so every diameter edge satisfies \(z<T\). The squared length of its projection onto \(e^\perp\) is \(1-z^2\), strictly greater than
+\[
+1-T^2=K_0=(2+\sqrt3)/4.
+\]
+
+The remaining case is \(s=1/2,\ M^2=s-3/8\). By the equality conditions above, the four support points have pairwise distance \(1\), so \(x_i\cdot x_j=s-1/2=0\) for \(i\ne j\). Dividing them by \(\sqrt{s}\) gives an orthonormal basis. Every point of \(X\) has nonnegative coordinates in this basis because the pairwise inner products are nonnegative. The four squared coordinates of each \(x\) sum to \(s\), so at least one coordinate is at least \(\sqrt{s}/2\). Take the four corresponding closed pieces, including a point in every piece whose coordinate meets the threshold. Two points in the same piece have inner product at least \(s/4\) and squared distance at most \(3s/2=3/4\), yielding four pieces of strictly smaller diameter.
+
+In the remaining cases, orthogonal projection preserves compactness and does not increase diameter. Lemma~\ref{lem:projection} covers the projected set by five compact pieces of squared diameter at most \(K_0\). The preimage of each piece in \(X\) is compact, and any diameter edge in that preimage would have projected squared length strictly greater than \(K_0\). Thus the preimages contain no diameter edge and give five pieces of strictly smaller diameter.
+
+\subsection{Five pieces for the three-dimensional projection}\label{sec:2.3}
+
+\begin{lemma}[Three-dimensional projection cover]\label{lem:projection}
+Every compact set of diameter at most \(1\) in three-dimensional Euclidean space can be covered by five compact pieces, each of squared diameter at most \(K_0=(2+\sqrt3)/4\).
+\end{lemma}
+
+\begin{proof}
+For the empty set, take five empty pieces. For a nonempty set, we first move it isometrically into the enclosing polytope
+\[
+P=\{(x,y,z): |x|+|y|+|z|\le L,\quad x,y,z\ge-1/2\},
+ \qquad L=\sqrt3/2.
+\]
+
+Take the four unit diagonal directions \(u_i=(\pm1,\pm1,\pm1)/\sqrt3\) with positive sign product. Let \(m(u)\) be the midpoint of the projection interval in direction \(u\). The estimate \(|u\cdot x-v\cdot x|\le|u-v||x|\) and boundedness of the original set ensure that the maximum and minimum of the projection depend continuously on \(u\). Rotating all four directions together through \(90^\circ\) about a coordinate axis produces exactly \(\{-u_i\}\). Since \(m(-u)=-m(u)\), the continuous sum of the midpoints takes opposite values before and after rotation, so some orientation makes the sum zero. Since \(u_i\cdot u_j=-1/3\) for \(i\ne j\), the projection of \(\frac34\sum_i m(u_i)u_i\) along each \(u_i\) is exactly \(m(u_i)\). Move the origin to that point. The projections in these directions then lie in \([-1/2,1/2]\), giving the octahedron \(|x|+|y|+|z|\le L\). The range of each coordinate also has length at most \(1\), so the signs of the axes can be chosen independently to give lower bounds of \(-1/2\) or higher.
+
+The first piece is \(P\cap\{x,y,z\le1/10\}\). The second is
+\[
+P\cap\{x\ge1/10,\ x\ge y,\ x\ge z,\ y+z\le1/4\}.
+\]
+
+Cyclic permutations of the coordinates give the third and fourth pieces. Intersect each of the first four pieces with the set after moving it into \(P\). The fifth piece is the intersection of that set with the closed ball centered at \((1/4,1/4,1/4)\) and of squared radius \(17/16-\sqrt3/2\). If the largest coordinate is greater than \(1/10\) and the other two sum to more than \(1/4\), the point belongs to the corresponding cut-off region. By Table~\ref{tab:projection}, the entire region lies in the fifth piece's ball. Thus the five pieces indeed cover the set.
+
+Write the octahedron as eight inequalities \(\sigma_1x+\sigma_2y+\sigma_3z\le L\), where \(\sigma_i\in\{-1,1\}\). For every triple of constraints, solve the three active equalities when the coefficient matrix has nonzero determinant and retain the distinct solutions satisfying all constraints. Every extreme point must be determined by three linearly independent active constraints. Otherwise, a sufficiently small perturbation in both directions along the common kernel of the active constraints would preserve the other inequalities. The list therefore contains all extreme points. For the first two regions, take the maximum squared distance between vertices. For the cut-off region, take the maximum squared distance from a vertex to the ball center. A bounded polytope is the convex hull of its vertices, and squared distance is convex in each argument separately, so the bounds at the vertices hold on the entire polytope. \hyperref[app:arithmetic]{Appendix~A} gives the means to reproduce the calculation, and all comparisons are carried out in \(\mathbb Q(\sqrt3)\).
+
+\begin{table}[htbp]
+\centering
+\caption{Vertex counts and squared bounds for the three-dimensional projection cover}\label{tab:projection}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X c >{\raggedright\arraybackslash}p{0.29\linewidth}@{}}
+\toprule
+\textbf{Polytope} & \textbf{Vertices} & \textbf{Squared bound checked} \\
+\midrule
+Enclosing polytope for the first piece & 16 & \(43/25-\sqrt3/2\) \\
+Enclosing polytope for the second piece & 15 & \((2+\sqrt3)/4\) \\
+Enclosing polytope for the cut-off region\par\(\begin{aligned}[t]&\{\lvert x\rvert+\lvert y\rvert+\lvert z\rvert\le L,\quad x\ge1/10,\\&x\ge y,\quad x\ge z,\quad y+z\ge1/4\}\end{aligned}\) & 8 & \(17/16-\sqrt3/2\), to the ball center \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The maximum for the second piece is attained by \((h,-1/2,h)\) and \((h,h,-1/2)\), where \(h=(\sqrt3-1)/4\). The bound for the first piece and the squared diameter bound \(4(17/16-\sqrt3/2)\) for the fifth piece are both smaller than \(K_0\). The third and fourth pieces are the same as the second up to permutation.
+\end{proof}
+
+\section{Five pieces for finite sets at intermediate radii}\label{sec:3}
+
+Suppose \(X\) is finite and \(3/10\le s<1/2\). The chord coordinates below also apply to compact sets in Section~\ref{sec:4}. Take a unit chord \(pq\), put its midpoint at the origin, and write
+\[
+a=1/2,\quad p=(-a,0,0),\quad q=(a,0,0),\quad
+ x=(t_x,h_x,w_x)\in\mathbb R\oplus\mathbb R\oplus W,\quad \dim W=2.
+\]
+
+Take the center of the sphere to be \((0,ar,0)\), where \(s=a^2(1+r^2)\) and \(0<r<1\). Define
+\[
+\begin{aligned}
+ g_x&=(|x|^2-a^2)/(2a)=rh_x,\\
+ d_x&=(a+t_x-g_x)/2=(1-|x-q|^2)/(4a),\\
+ f_x&=(a-t_x-g_x)/2=(1-|x-p|^2)/(4a).
+ \end{aligned}
+\]
+
+The distance constraints from the two endpoints give \(d_x,f_x\ge0\) and \(g_x\le a-|t_x|\). Expanding yields
+\begin{equation}\label{eq:1}
+\frac{1-|x-z|^2}{2}= w_x\cdot w_z+(1-r^2)h_x h_z+2d_xd_z+2f_xf_z.
+\end{equation}
+
+If \(y\in N(p)\setminus\{q\}\), then \(f_y=0,\ d_y=t_y\ge0,\ g_y=a-t_y>0,\ h_y>0\), since \(t_y=a\) would force \(y=q\). Write
+\[
+Y_y=w_y/h_y,\qquad D_y=2d_y/h_y,\qquad H_z=(1-r^2)h_z.
+\]
+
+In \eqref{eq:1}, take the first point to be \(y\), use \(f_y=0\), and divide by the positive number \(h_y\) to obtain, for each \(z\in X\), the constraint
+\begin{equation}\label{eq:2}
+(-w_z)\cdot Y_y\le d_zD_y+H_z,
+\end{equation}
+
+Here equality holds exactly when \(y\sim z\), and \(D_y=0\) holds exactly when \(y\sim q\).
+
+\subsection{Four open quadrants and one lower piece}\label{sec:3.1}
+
+First suppose that the equilateral point on the axis, \(o=(0,\sqrt3 a,0)\), does not lie in \(X\). Set \(p\) aside and give the fifth color to
+\[
+S=\{q\}\cup\{z\in X:h_z<0\}.
+\]
+
+Points of negative height lie in the open ball of radius \(a\), so \(S\) contains no diameter edge. Choose four open quadrants \(Q_0,Q_1,Q_2,Q_3\) in \(W\), numbered counterclockwise, avoiding the finitely many orientations in which a nonzero projection lies on a boundary. Color the remaining points by their projections, giving zero projections the color of \(Q_2\).
+
+Points of the same color have nonnegative projected inner product and nonnegative heights. If the expression in \eqref{eq:1} vanishes for two points \(x,z\) of the same color, then at least one of the points, say \(x\), has height zero. Since \(x\ne p,q\), we have \(|t_x|<a\), \(d_x,f_x>0\), and \(w_x\ne0\). We must have \(d_z=f_z=0\) and \(w_z=0\), because two nonzero vectors in the same open quadrant have strictly positive inner product. Then \(h_z\ge0\) gives \(z=o\), a contradiction.
+
+To give \(p\) the color of \(Q_0\), we need only move the neighbors of \(p\) out of \(Q_0\). There are no diameter edges between the points to be moved. If each of them has a color among \(Q_1,Q_3,S\) that none of its neighbors uses, we can recolor each point with such a color. Since no two of these points are adjacent, the changes can be made simultaneously. Suppose a five-part partition is impossible. Then for every orientation in general position, there is a point \(y\in N(p)\cap Q_0\) with three neighbors
+\begin{equation}\label{eq:3}
+z_1\in Q_1,\qquad z_3\in Q_3,\qquad z_-\in S.
+\end{equation}
+
+Here \(y\in Q_0\) means that its nonzero projection is in the specified quadrant. We call \(y\) a candidate if it has witnesses as in \eqref{eq:3} in at least one orientation.
+
+Let the angular interval of \(Q_0\) be \((0,\pi/2)\). By equality in \eqref{eq:2}, the vectors \(-w_{z_1}\) and \(-w_{z_3}\) lie on opposite sides of the line through the origin in direction \(Y_y\), each making an angle of at most \(\pi/2\) with \(Y_y\). Their directions lie in \((-\pi/2,0)\) and \((\pi/2,\pi)\), respectively. If \(D_y>0\), both inner products are strictly positive, since otherwise \(d_{z_j}=H_{z_j}=0\) would force \(z_j=p\). Thus the vectors are linearly independent, and their linear combinations with strictly positive coefficients contain the entire quadrant \(Q_0\). If \(D_y=0\), the same conclusion holds provided the two inner products do not both vanish.
+
+\subsection{Supporting directions of candidate points}\label{sec:3.2}
+
+If some candidate has positive \(D\), choose a candidate \(i\) of maximal \(D_i\) among candidates from \textbf{all orientations}, and fix witnesses as in \eqref{eq:3}. Since \(i\not\sim q\), we have \(z_-\ne q\), and hence \(H_{z_-}<0,\ d_{z_-}>0\). For \(j=1,3\), take a nonnegative linear combination of the coefficients associated with \(z_j,z_-\) in \eqref{eq:2} so that the weighted sum of \(H\) is zero and the weight of \(z_j\) is positive. If \(H_{z_j}=0\), use \(z_j\) alone, in which case \(d_{z_j}>0\). Divide the weighted sum of \(-w\) by that of \(d\) to obtain \(U_j\). Thus
+\begin{equation}\label{eq:4}
+U_j\cdot Y_i=D_i,\qquad U_j\cdot Y_k\le D_k
+ \quad(k\in N(p)\setminus\{q\}).
+\end{equation}
+
+The two vectors \(-w_{z_j}\) lie on opposite sides of \(\mathbb R Y_i\). Adding a nonnegative multiple of the same vector \(-w_{z_-}\) to each leaves at least one off that line. Choose the corresponding \(U\).
+
+Choose the four quadrants again so that the new \(Q_0\) contains the direction of \(U\) and its closure excludes the direction of \(Y_i\). The two directions are distinct and only finitely many boundary orientations must be avoided, so this is possible. The new witnesses give a candidate \(k\) with \(U\cdot Y_k>0\), and hence \(0<D_k\le D_i\). For the two new witnesses \(z_1,z_3\) of \(k\), the positive-cone conclusion expresses \(U\) as a strictly positive linear combination of the two vectors \(-w_{z_j}\). With those weights, take the weighted sums of the \(d,H\) coefficients and write them as \(d,H\ge0\). Combining the equality in \eqref{eq:2} for \(k\), the inequality for \(i\), and \eqref{eq:4} gives
+\begin{equation}\label{eq:5}
+(1-d)D_i\le H\le(1-d)D_k.
+\end{equation}
+
+The right-hand side gives \(1-d\ge0\), and maximality forces equality throughout. Both new witnesses also give equality in \eqref{eq:2} for \(i\), because both weights are strictly positive.
+
+If \(D_i=D_k\), the inner products of each of the two linearly independent vectors \(-w_{z_j}\) with \(Y_i,Y_k\) agree, so \(Y_i=Y_k\). If \(D_i>D_k\), then \(H=1-d=0\), and both \(H_{z_j}\) vanish. Dividing the respective equalities by \(D_i,D_k\) gives \(Y_i/D_i=Y_k/D_k\). In either case \(Y_i,Y_k\) point in the same direction, contradicting the choice of the new \(Q_0\).
+
+If all candidates have \(D\) equal to zero, first consider the case when both inner products vanish. Then \(-w_{z_1},-w_{z_3}\) point in opposite directions and both \(H_{z_j}\) are zero. By \eqref{eq:2}, all candidate vectors \(Y\) are perpendicular to the common line. A quadrant in general position can therefore avoid all candidate directions, contrary to \eqref{eq:3}. Thus the original positive-cone conclusion applies. Choose a vector \(U\) so that \(U\cdot Y\) takes distinct values on distinct candidate vectors \(Y\) and \(U\) is parallel to none of the vectors \(Y\). Let \(Y_i\) be the maximizer. Choose a new \(Q_0\) containing the direction of \(U\) and avoiding that of \(Y_i\). The two witnesses of the new candidate \(k\) express \(U\) as a strictly positive linear combination. Using equality in \eqref{eq:2} for \(k\) and the inequality for all other candidates gives \(U\cdot Y_j\le U\cdot Y_k\) for every candidate \(j\). Hence \(Y_k=Y_i\), again a contradiction. Several candidates may have the same projected vector.
+
+\subsection{The equilateral point on the axis}\label{sec:3.3}
+
+If \(o\in X\), the sphere equation \(g_o=rh_o\) gives \(r=1/\sqrt3,\ s=1/3\). The points \(p,q,o\) form an equilateral triangle of unit side length. After moving the center to the origin and normalizing to the unit sphere, denote its three vertices by \(v_1,v_2,v_3\). Their pairwise inner products are \(-1/2\). For any point \(x\), the barycentric coordinates of its projection onto the triangle's plane are
+\[
+\lambda_i(x)=(1+2x\cdot v_i)/3.
+\]
+
+The coordinates are nonnegative, sum to one, and give the planar projection \(\sum_i\lambda_i(x)v_i\). If only one coordinate is positive, the projection is a vertex of norm one, and the point itself must be that vertex. Thus a point outside the triangle's vertex set has at least two positive barycentric coordinates and is adjacent to at most one triangle vertex. The norm of such a convex combination is strictly less than \(1\), so its transverse projection is nonzero. The sets of positive coordinate indices of any two such points each have at least two elements, and hence intersect among the three indices. The inner product of their planar projections is therefore \(-1/2+(3/2)\sum_i\lambda_i(x)\lambda_i(y)>-1/2\), so the two transverse projections of the endpoints of a diameter edge have negative inner product. This property is independent of scale.
+
+Return to chord coordinates. Use four quadrants in general position to color the points outside the vertex set with four colors, give \(o\) the fifth color, and assign \(p,q\) the northeast and northwest colors, respectively. Move the northeast neighbors of \(p\) and the northwest neighbors of \(q\) to the fifth color. None of the moved points is adjacent to \(o\), and there are no edges between points of the same original color. If the five-part partition fails, some point \(x_+\) from the first group must be adjacent to a point \(y_+\) from the second. Keep the initial four colors for the points outside the vertex set, assign \(p,q\) the southeast and southwest colors, respectively, and move their respective neighbors in those quadrants to the fifth color. Failure now gives an adjacent pair consisting of \(x_-\) in the southeast and \(y_-\) in the southwest.
+
+Write \(A_\pm=w_{x_\pm}/h_{x_\pm}\) and \(B_\pm=-w_{y_\pm}/h_{y_\pm}\). The heights of the endpoints of the adjacent pairs are positive, and \(f_{x_\pm}=d_{y_\pm}=0\). By \eqref{eq:1}, we have \(A_i\cdot B_j\le1-r^2\), with equality for matching signs. The vectors \(A_+,B_-\) lie in the northeast quadrant and \(A_-,B_+\) in the southeast quadrant. Both cross inner products are positive, and
+\[
+(A_+\cdot B_+)(A_-\cdot B_-)-(A_+\cdot B_-)(A_-\cdot B_+)
+ =\det(A_+,A_-)\det(B_+,B_-)<0.
+\]
+
+This contradicts the nonnegativity of the left-hand side and completes the finite case.
+
+\section{The spherical closed-quadrant lemma for compact sets}\label{sec:4}
+
+Let \(X\) be a cospherical compact set of diameter \(1\) with \(3/10\le s<1/2\). Use the chord coordinates of Section~\ref{sec:3}. A point belongs to a quadrant when its transverse projection lies in that quadrant. Let \(A\subset S(W)\) be the closure of the directions of nonzero transverse projections of neighbors of \(p\). Let \(B\) consist of all limits in \(S(W)\) of unit secants from \(p\) to points of \(X\setminus\{p\}\) tending to \(p\). More explicitly, take the closure of the unit secant directions for \(0<\|x-p\|<1/n\), intersect these closures over \(n\), and then intersect with \(S(W)\) to obtain \(B\). Thus \(A,B\) are compact and may be empty.
+
+\begin{lemma}[Closed-quadrant lemma]\label{lem:quadrants}
+If some orientation of the four closed quadrants has two distinct quadrants \(D,E\) disjoint from \(A,B\), respectively, then \(X\) admits a partition into at most five parts of strictly smaller diameter. In particular, such an orientation exists whenever both \(A,B\) are nonempty.
+\end{lemma}
+
+\subsection{Choice of orientation}\label{sec:4.1}
+
+We can rotate a little further to exclude two types of orthogonal directions from lying in the same closed quadrant. The first type comes from \(A,B\). For a fixed neighbor \(z\sim p\), square the bound \(|x-z|\le1\) and subtract its equality at the base point. Dividing the resulting inequality by \(|x-p|\) and taking the secant limit shows that all inner products between the two sets are nonnegative. The second type comes from the closures of the nonzero transverse directions of zero-height points and of common neighbors of \(p,q\). Equation~\eqref{eq:1} gives the same nonnegativity. Consider two nonempty closed sets of directions on the circle with nonnegative cross inner products. Fix a vector in the first set and parameterize the directions of the second set by angles in the corresponding closed semicircle. If a direction in the second set is orthogonal to a vector in the first, it is at the minimum or maximum of this set of angles. Indeed, if the minimum and maximum differ by less than \(\pi\), strictly positive combinations of the two extreme directions give all strictly intermediate directions. A linear functional nonnegative at both endpoints cannot vanish at an intermediate direction. If the difference is exactly \(\pi\), the functional must vanish at the two antipodal endpoints and be strictly positive on the open semicircle. Thus orthogonal pairs involve only finitely many boundary axes. Avoiding \(A,B\) is an open condition, so we can avoid these axes as well.
+
+If \(A,B\) are both nonempty and contain an orthogonal pair \(u\in A,v\in B\), place \(-v,-u\) in the interiors of different closed quadrants. Those quadrants avoid \(A,B\), respectively. If there is no orthogonal pair, take \(u\in A,v\in B\) and let \(-u\) be a common boundary ray of two closed quadrants, both of which avoid \(B\). Any closed quadrant containing \(-v\) avoids \(A\), so distinct quadrants \(D,E\) can be chosen.
+
+\subsection{Reserved piece and transfer of neighbors}\label{sec:4.2}
+
+Within \(X\), write \(P=\{h=0\},F=\{h\le0\},H=\{h\ge0\}\) and let
+\[
+S=\{q\}\cup\{x\in P\setminus\{p,q\}:w_x\in E\}.
+\]
+
+As cones, closed quadrants contain the zero vector. If points of \(P\) distinct from \(p\) approach that point, then \(|x|=a\) and equality of heights imply that the limiting secant direction is entirely transverse. Thus the points in question whose projections lie in \(E\) cannot approach \(p\), and \(S\) is compact. If \(S\) contained an antipodal pair, its two projections would be opposite vectors. Both projections lie in \(E\), so both must be zero, in which case the antipodal pair is \(p,q\), but \(p\notin S\). Thus \(S\) has no antipodal pair on the sphere of radius \(a\) and has strictly smaller diameter. Let \(O_j,C_j\) be the open and closed \(1/j\)-neighborhoods of \(S\) in \(X\), respectively. For sufficiently large indices, \(C_j\) has strictly smaller diameter and excludes \(p\). Let
+\[
+R_j=\{x\in F:\exists y\in C_j,\ x\sim y\},\qquad
+ M_j=(H\setminus O_j)\cup R_j.
+\]
+
+The diameter-edge relation is closed in \(X^2\), so \(R_j\) is a first-coordinate projection of a compact set, and \(M_j\) is compact as well. Since \(q\in C_j\) and \(p\sim q\), we have \(p\in R_j\). Also, since \(q\in C_j\) and \(\operatorname{diam}C_j<1\), there is no diameter edge from \(q\) to any point of \(C_j\), so \(q\notin R_j\). Using \(q\in O_j\) then gives \(q\notin M_j\). We will also use the fact that the only neighbor of \(q\) in \(F\) is \(p\). Indeed, \(F\) lies in the closed ball of radius \(a\), and distance \(2a\) can occur only between antipodal points.
+
+We claim that, for sufficiently large \(j\), no point of \(R_j\setminus\{p\}\) projects into \(E\). In particular, none has zero projection. Otherwise take such points \(x_j\in R_j\setminus\{p\}\) and their neighbors \(y_j\in C_j\), and pass to a subsequence with \(x_j\to x\in F\) and \(y_j\to y\in S\). The two limit points are antipodal in \(P\). If \(x\ne p\), then \(y\ne q\). Since \(p\notin S\), we also have \(x\ne q\). Thus \(w_x=-w_y\ne0\), and the two projections cannot both be in \(E\). If \(x=p\), then \(y=q\). The fixed point \(q\) gives \(|x_j-q|\le |p-q|\), while the moving neighbors satisfy \(|x_j-y_j|\ge |p-y_j|\). Expanding the squares yields
+\[
+(x_j-p)\cdot(q-p)\ge |x_j-p|^2/2,\qquad
+ (x_j-p)\cdot(y_j-p)\le |x_j-p|^2/2 .
+\]
+
+Divide by \(|x_j-p|\) and pass to a subsequential limit. The limiting unit secant is perpendicular to \(q-p\). Let \(O=(0,ar,0)\) be the center of the sphere. By \(|x_j-O|=|p-O|\), the limit is also perpendicular to \(p-O\). These two normal vectors span the axial plane in chord coordinates, so the limiting secant belongs to \(W\). The transverse components of all the secants are in the closed cone \(E\), so the unit limit belongs to \(B\cap E\), a contradiction.
+
+\subsection{Concentration of same-cone conflicts}\label{sec:4.3}
+
+Let \(T=\{z\ne q:z\sim p,\ w_z=0\}\). For \(z\in T\) we have \(t_z=a-rh_z\) and \(h_z=4ar/(1+r^2)\), so there is at most one such point. By \eqref{eq:1}, any diameter edge in \(H\setminus\{p,q\}\) whose endpoints project into the same closed quadrant must have the equilateral point \(o\) on the axis as an endpoint. Indeed, if one endpoint has height zero, the other must be adjacent to both \(p,q\) and its projection must be orthogonal to that of the first endpoint. The second type of orthogonal pair was excluded, so the common neighbor has zero projection.
+
+We now show that if, as \(j\to\infty\), a point \(x_j\in R_j\setminus\{p\}\) has a neighbor \(z_j\in M_j\setminus\{p\}\) in the same cone, then every subsequential limit of \(z_j\) lies in \(T\). Pass to a subsequence with a fixed cone and choose a neighbor \(y_j\) of \(x_j\) in \(C_j\) such that \(x_j\to x\), \(y_j\to y\in S\), and \(z_j\to z\). As above, \(x,y\) are antipodal points in \(P\). If \(x\ne p\), then \(x\ne q\) and hence \(w_x\ne0\) and \(d_x,f_x>0\). If \(z\in F\), the same-cone condition contradicts the antipodal condition \(w_z=-w_x\). If \(z\in H\), the nonnegativity of each term in \eqref{eq:1} and the exclusion of the second type of orthogonal pair give \(d_z=f_z=0\) and \(w_z=0\), so \(z=o\in T\).
+
+If \(x=p\), then \(y=q\). Applying the preceding distance bounds with \(q\) fixed and \(y_j\) varying shows that the limiting unit secant belongs to \(B\). This step uses only the distance conditions for the two pairs of points and tangency to the sphere. Applying the distance bounds again with \(z\) fixed and \(z_j\) varying shows that the same limiting secant is perpendicular to \(z-p\). If \(w_z\ne0\), its direction belongs to \(A\) and lies in the same closed quadrant as the limiting secant, contrary to the exclusion of the first type of orthogonal pair. From \(p\sim z\) we know \(z\ne p\), and it remains to exclude \(z=q\). If \(h_{x_j}=0\), a same-cone neighbor other than \(p\) can only be \(o\) in \(H\), or an antipodal point with opposite projection in \(F\). If \(h_{x_j}<0\), the sphere equation gives \(|t_{x_j}|\le\sqrt{a^2+2arh_{x_j}}\le a+rh_{x_j}\), so \(d_{x_j},f_{x_j}\ge-rh_{x_j}\). Using equality in \eqref{eq:1}, the identity \(d_{z_j}+f_{z_j}=a-rh_{z_j}\), and the nonnegative inner product within the cone gives
+\[
+(1+r^2)h_{z_j}\ge 2ar .
+\]
+
+So the neighbors cannot tend to the zero-height point \(q\) either. Hence the limit can only belong to \(T\).
+
+\subsection{Rearranging the pieces and completing the cover}\label{sec:4.4}
+
+If \(T=\varnothing\), take \(V=\varnothing\). If \(T\ne\varnothing\) and \(o\notin X\), take a closed neighborhood \(V\) of \(T\) of strictly smaller diameter, away from \(p,q\), with no diameter edges to points of \(H\setminus\{p,q\}\) whose projections lie in \(E\). Such a neighborhood \(V\) exists. By \eqref{eq:1}, among the points of \(T\), only \(o\) can have a neighbor in \(H\setminus\{p,q\}\). A limit neighbor violating the required separation could only be \(p\) or \(q\). The limit cannot be \(q\) because no point of \(T\) is adjacent to \(q\). If the neighbors tend to \(p\), the limiting unit secant must be tangent to the sphere and perpendicular to \(z-p\), where \(z\in T\). The two conditions are independent in the axial plane, since \(z-p\) lies in that plane and \(h_z-r(t_z+a)=2ar>0\). The limit is therefore entirely transverse and belongs to \(B\cap E\), again a contradiction. Take \(j\) large enough that all conflicts in the preceding paragraph meet \(\operatorname{int}_X V\).
+
+If \(o\in X\), then \(r=1/\sqrt3\). Substituting \(z=o\) into \eqref{eq:1}, with \(d_o=f_o=0\) and \(w_o=0\), gives \(h\ge0\) for all points. Every same-cone edge with neither endpoint equal to \(p\) is then incident to \(o\). First fix a sufficiently large \(j\). Since \(o\sim q\) and \(q\in C_j\), we have \(o\notin C_j\) and hence \(o\in M_j\). All points of \(P\setminus\{p,q\}\) whose projections lie in \(E\) belong to \(S\) and therefore to \(O_j\). Because \(C_j\) has strictly smaller diameter, they are also outside \(R_j\) and hence outside \(M_j\). Now take a closed neighborhood \(V\) of \(o\) in \(M_j\), of strictly smaller diameter, excluding \(p\) and having no edge to any point in \(M_j\) other than \(p\) whose projection is in \(E\). If separation fails, the limiting neighbor must belong to \(M_j\), and \eqref{eq:1} gives height zero, so it can only be \(p\). Since \(o\in T\), the same secant argument gives \(B\cap E\ne\varnothing\), a contradiction.
+
+Fix such a \(j\) and let \(V_j=V\cap M_j\). From each of the four intersections of a closed cone with \(M_j\), remove the relative interior of \(V_j\) in \(M_j\). If a same-cone edge has both endpoints different from \(p\), at least one endpoint has been removed. The \(D\) piece can still retain \(p\) because \(D\) avoids \(A\), the zero-projection neighbor \(q\) of \(p\) is outside \(M_j\), and the neighbors in \(T\) have been removed. Thus the \(D\) piece has strictly smaller diameter. Take a sufficiently small closed neighborhood of \(p\) in \(M_j\) whose union with the \(D\) piece still has strictly smaller diameter and which is disjoint from \(V_j\). Add that neighborhood to the \(D\) piece and remove its relative interior from the other three pieces. Finally, add \(V_j\) to the \(E\) piece. At this point the \(E\) piece excludes \(p\), and points of \(R_j\setminus\{p\}\) are outside the \(E\) cone, so the separation above applies to all points of the \(E\) piece. The four resulting pieces are compact, have strictly smaller diameter, and cover \(M_j\). Thicken them slightly by closed neighborhoods in \(X\) so that the union of their relative interiors is an open set \(G\) covering \(M_j\).
+
+Take \(C_j\cup(F\setminus G)\) as the fifth piece. Edges between the two parts are ruled out by \(R_j\subset G\). Any diameter edge within \(F\setminus G\) must have both endpoints in \(P\), but \(P\setminus G\subset C_j\) and \(C_j\) has strictly smaller diameter. Also, \(H\setminus G\subset C_j\), so the five pieces cover \(X\).\hfill\qedsymbol
+
+\section{Reduction of the compact case to the finite case}\label{sec:5}
+
+Only \(3/10\le s<1/2\) remains. This section reduces a bad cospherical compact set to a finite bad set. The equilateral layer uses the two-alternating-path argument in Section~\ref{sec:6}.
+
+\subsection{Minimal bad compact sets and density of points of degree at least two}\label{sec:5.1}
+
+Fix a cospherical compact set of diameter \(1\). Call one of its compact subsets bad if it cannot be covered by at most five compact pieces of diameter less than \(1\). If there is a bad set, there is a bad set \(M\) that is minimal under inclusion. Indeed, any descending chain of bad sets has nonempty intersection by compactness. If the intersection has such a cover, thicken its pieces within the original compact set and let \(G\) be the union of their relative interiors. If every member of the chain meets \(X\setminus G\), those intersections still have the finite intersection property, so the intersection of the chain would meet \(X\setminus G\), a contradiction. Thus some member of the chain is contained in \(G\), and restricting the thickened cover gives a five-piece cover of that member. The chain intersection is therefore bad, so Zorn's lemma applies. The diameter of \(M\) must be \(1\), since a compact set of diameter less than \(1\) is already an admissible piece.
+
+The points of degree at least two are dense in \(M\). Otherwise there is a nonempty relatively open set \(U\) consisting entirely of points of degree at most one, which can be shrunk so that \(\operatorname{diam}\overline U<1\). By minimality, the complement \(M\setminus U\) can be covered by five compact pieces of strictly smaller diameter. First take open thickenings of these pieces, then recolor the complement with the closed cells from the linear scores below to obtain a closed cover of multiplicity at most four. The construction can be carried out on the normalized unit sphere and then rescaled.
+
+Take a finite \(\delta\)-net \(a_i\) on the sphere and perturb its points to vectors \(v_i\) in \(\mathbb R^4\) so that \(\|v_i-a_i\|<\delta^2/4\) and any five of the \(v_i\) are affinely independent. When choosing the \(v_i\) successively, it suffices to avoid the finitely many proper affine subspaces spanned by at most four previously chosen vectors. Define the closed cells by \(\langle x,v_i\rangle=\max_j\langle x,v_j\rangle\), including all ties. A point in five cells is perpendicular to four linearly independent difference vectors and must be zero, contradicting that it lies on the unit sphere. If \(x\) belongs to cell \(i\), find a net point \(a_j\) at distance at most \(\delta\) from \(x\). Maximality and the two perturbation bounds give \(\langle x,a_i\rangle\ge\langle x,a_j\rangle-\delta^2/2\ge1-\delta^2\), so \(\|x-a_i\|\le\sqrt2\,\delta\). Take \(\delta\) small enough that the diameter of each cell is less than the Lebesgue number of the open thickened cover of the complement. Give each intersection of a cell with the complement a single color and take the union for each color. This gives five closed pieces of multiplicity at most four.
+
+Thicken the five new closed pieces by closed neighborhoods of a common radius within \(M\), and denote the resulting pieces by \(C_i\). Keep empty pieces empty. In addition to the strict diameter bound, we can preserve an empty fivefold intersection. If arbitrarily small thickenings produced points in the fivefold intersection, a convergent subsequence of such points would have its limit in all five original pieces, a contradiction. Write \(K=M\setminus\bigcup_i\operatorname{int}_M C_i\). Since the relative interiors of the thickened pieces already cover \(M\setminus U\), \(K\) is a compact subset of \(U\).
+
+For \(x\in K\), if it has a unique neighbor \(y\), the forbidden colors are precisely those whose \(C_i\) contains \(y\). The empty fivefold intersection ensures that at most four colors are forbidden. If there is no neighbor, every color is available. For each color, the set of points for which it is forbidden is the first-coordinate projection of the closed diameter-edge relation on \(K\times C_i\) and is therefore compact. The resulting complements \(U_i\) in \(K\) form a finite open cover. Score each color by the distance from the point being colored to \(K\setminus U_i\), with a constant score of \(1\) when the complement is empty. Place each \(x\) in all closed cells where the maximum score is attained. The maximum score is positive, so each cell contains only points that may use its color. Add each cell to its corresponding \(C_i\). The cells are in \(\overline U\), with no diameter edges among their points and no edges to their respective \(C_i\). This gives five compact pieces of strictly smaller diameter, a contradiction.
+
+\subsection{Tangential neighbor directions and nonisolated points}\label{sec:5.2}
+
+Move \(M\) so that the center is at the origin, and divide by the original radius \(\sqrt{s}\). We still write \(M\) for the set on the unit sphere, with all neighbor sets \(N(p)\) taken in \(M\). Set \(c=1/(2s)-1\), so \(0<c\le2/3<1/\sqrt2\). The new diameter is \(1/\sqrt{s}\), and \(|x-y|^2=2-2x\cdot y\) implies that the inner product of any pair is at least \(-c\), with equality exactly for adjacent pairs. The lemma in Section~\ref{sec:4} applies to any diameter chord after an isometric change of coordinates and rescaling. Define
+\[
+Z_p=\{(q+cp)/\sqrt{1-c^2}:q\in N(p)\}\subset S(p^\perp).
+\]
+
+Suppose \(p\) has at least two neighbors. Then either \(Z_p\) consists of precisely two antipodal points, or \(p\) is isolated in \(M\) and \(0\in\operatorname{conv}Z_p\).
+
+Suppose \(Z_p\) is not an antipodal pair. For any \(z\in Z_p\), if all the directions project to zero on \(p^\perp\cap z^\perp\), then \(Z_p\subseteq\{z,-z\}\). Since \(p\) has at least two neighbors, both antipodal directions must occur, contrary to the assumption. Thus, with the neighbor corresponding to \(z\) and the point \(p\) as chord endpoints, the closure \(A\) of the nonzero projected directions is nonempty. Since the compact set is bad, \(B\) must then be empty, or the closed-quadrant lemma would give five pieces. Thus \(A\) must meet every closed quadrant. The neighbor set \(N(p)\) is closed in the compact set \(M\), so \(Z_p\) is compact, and the support function \(h(u)=\max_{z\in Z_p}u\cdot z\) is continuous on the unit two-sphere \(S(p^\perp)\). If \(h(u)=0\), choose a maximizing \(z\), so \(u\perp z\). Projection onto \(p^\perp\cap z^\perp\) therefore preserves inner products with \(u\). All of \(A\) lies in the nonpositive half-plane defined by \(u\) and misses the closed quadrant centered at \(u\), a contradiction. The unit two-sphere is connected, and \(h\) takes value \(1\) in any direction in \(Z_p\). Thus \(h\) is strictly positive everywhere.
+
+If \(0\notin\operatorname{conv}Z_p\), take the nearest point \(m\) of that compact convex hull to the origin. The supporting inequality at the nearest point gives \(m\cdot z\ge |m|^2\), so \(h(-m/|m|)\le-|m|<0\), a contradiction. If there are points \(x_j\to p\) distinct from \(p\), pass to a subsequence on which the unit secants \((x_j-p)/|x_j-p|\) converge to \(v\). From \((x_j-p)\cdot p=-|x_j-p|^2/2\) we get \(v\perp p\). For each fixed neighbor \(q\), we have \(x_j\cdot q\ge-c=p\cdot q\), so \(v\cdot q\ge0\). Thus for the corresponding \(z=(q+cp)/\sqrt{1-c^2}\) we have \(v\cdot z\ge0\), and hence \(h(-v)\le0\), again a contradiction. Therefore \(p\) is isolated.
+
+In both cases we have \(0\in\operatorname{conv}Z_p\), since the midpoint of an antipodal pair is the origin. Inverting the affine map defining \(Z_p\) gives \(-cp\in\operatorname{conv}N(p)\). To extend the conclusion to all points, for any compact subset \(Q\subseteq M\) consider
+\[
+G_Q=\{(x,y):x\in M,\ y\in\operatorname{conv}(N(x)\cap Q)\}.
+\]
+
+This is a compact set. By Carathéodory's theorem in dimension four, at most five terms are needed in a convex combination. For each \(1\le k\le5\), take parameters \((x,z_1,\ldots,z_k,\alpha)\) in \(M\times Q^k\times\Delta_{k-1}\), where \(\Delta_{k-1}\) is the standard simplex of weights. The condition \(x\cdot z_i=-c\) is closed for every \(i\). Map these compact parameter sets to \((x,\sum_i\alpha_i z_i)\) and take the finite union to obtain \(G_Q\). Take \(Q=M\). Since \(G_M\) is closed, \(p\mapsto(p,-cp)\) is continuous, and the points of degree at least two are dense, all \(p\in M\) satisfy \(-cp\in\operatorname{conv}N(p)\). This requires \(N(p)\) to be nonempty, and \(\|-cp\|=c<1\) rules out a single neighbor. Hence, for each nonisolated point, \(Z_p\) consists of two antipodal points. Substituting their zero sum into the definition shows that the two corresponding neighbors \(a,q\) satisfy
+\begin{equation}\label{eq:6}
+a+q=-2cp.
+\end{equation}
+
+Take disjoint relatively open neighborhoods of \(a,q\). For points sufficiently close to \(p\), their neighbors all lie in the union of the two neighborhoods. Otherwise, neighbors outside the neighborhoods would have a limit giving \(p\) a third neighbor. Each neighborhood also contains a neighbor of every sufficiently close point. Let \(U\) be one of them and take the compact set \(Q=M\setminus U\). Then \(N(p)\cap Q\) consists only of the other neighbor, so \((p,-cp)\notin G_Q\). By closedness, every \(x\) sufficiently close to \(p\) also satisfies \((x,-cx)\notin G_Q\). Since \(-cx\in\operatorname{conv}N(x)\), this forces \(N(x)\) to meet \(U\). If both \(a,q\) are isolated, the neighborhoods in \(M\) can be shrunk to singletons, so every point \(x\) distinct from and sufficiently close to \(p\) is adjacent to both \(a,q\). Taking the inner product of \(x\) with \eqref{eq:6} gives \(p\cdot x=1\), a contradiction. Thus every nonisolated point has at least one nonisolated neighbor.
+
+\subsection{Excluding nonisolated points}\label{sec:5.3}
+
+\begin{itemize}
+\item If \(c<1/2\), then \eqref{eq:6} gives \(a\cdot q=2c^2-1<-c\), a contradiction.
+\item If \(c=1/2\), take adjacent nonisolated points \(p,q\). By \eqref{eq:6}, their other neighbor is the same point \(r=-p-q\). The three points form a triangle of diameter edges, with \(N(p)=\{q,r\},N(q)=\{p,r\}\). Lemma~\ref{lem:equilateral} gives a compact cover by five pieces of diameter less than \(\sqrt{3}\). Here \(s=1/3\). Multiplying by the original radius \(\sqrt{s}\) gives a compact cover by five pieces of diameter less than \(1\), a contradiction.
+\item If \(1/2<c\le2/3\), let \(L\) be the set of nonisolated points, a closed subset of \(M\). If both neighbors \(a,q\) of \(p\in L\) also belong to \(L\), denote by \(a',q'\) the respective neighbors of \(a,q\) other than \(p\), and set \((x_0,\ldots,x_4)=(a',a,p,q,q')\). By \eqref{eq:6}, for \(i=1,2,3\) we have \(x_{i+1}=-2c x_i-x_{i-1}\). Starting from \(x_0\cdot x_0=1\) and \(x_0\cdot x_1=-c\), the recurrence gives
+\[
+x_0\cdot x_4+c=8c^4-8c^2+1+c=(2c-1)(c+1)(4c^2-2c-1)<0.
+\]
+
+The last factor satisfies \(2c(2c-1)-1\le4/9-1<0\). This contradicts the pairwise inner-product constraint.
+\end{itemize}
+In the last range, every point of \(L\) has at least one nonisolated neighbor, and the preceding recurrence rules out having two, so adjacency within \(L\) is a matching. Take a matched pair \(p,q\). Their respective other neighbors \(a,b\) are isolated. Every point sufficiently close to \(p\) is adjacent to \(a\), and every point sufficiently close to \(q\) is adjacent to \(b\). If \(p_i\in L\) tends to \(p\), compactness of \(L\) and closedness of adjacency imply that every subsequential limit of the matched points \(q_i\) is the unique neighbor \(q\) of \(p\) in \(L\). Hence \(q_i\to q\). Consequently, sufficiently large \(i\) satisfy
+\[
+a+q_i=-2c p_i,\qquad b+p_i=-2c q_i.
+\]
+
+Since \(4c^2\ne1\), this linear system has only the original solution. Thus \(L\) is compact and discrete, hence finite.
+
+If \(L\) is nonempty, take distinct isolated points \(x_i\in M\setminus L\) tending to \(p\). For sufficiently large indices, \(x_i\sim a\) but \(x_i\not\sim q\), since otherwise \eqref{eq:6} would give \(x_i=p\). Since \(L\) is finite, closedness of adjacency also excludes adjacency to all other points of \(L\). Thus \(N(x_i)\) consists of isolated points and is itself compact, so it is finite. As the index increases, all neighbors other than \(a\) lie arbitrarily close to \(q\), uniformly over the neighbor set.
+
+Remove from each \(Z_{x_i}\) the vector corresponding to \(a\). The remaining neighbors converge uniformly to \(q\), so their tangential directions converge uniformly to \(z_0=(q+cp)/\sqrt{1-c^2}\). Let \(w_i=z_0-(z_0\cdot x_i)x_i\) be the orthogonal projection of \(z_0\) onto \(x_i^\perp\). Since \(x_i\to p\) and \(z_0\perp p\), we have \(w_i\to z_0\). We can therefore fix a sufficiently large \(i\) and write \(w=w_i\), so that the remaining nonempty finite set satisfies \(w\cdot z>0\). Choose a direction \(z_*\) minimizing \(t=w\cdot z_*\), and let \(u=tz_*-w\). Then \(u\perp z_*\). For any other direction \(z\ne z_*\) in the same set, \(z_*\cdot z<1\) and \(w\cdot z\ge t>0\) give
+\[
+u\cdot z=t(z_*\cdot z)-w\cdot z<0.
+\]
+
+Even if \(w\cdot z=t\), the inequality is strict by \(z_*\cdot z<1\). If the set of directions contains another point, the inequality also implies \(u\ne0\). If it consists only of \(z_*\), take any nonzero \(u\) in \(x_i^\perp\cap z_*^\perp\).
+
+Let \(y_*\) be the neighbor corresponding to \(z_*\). The transverse plane of the chord \(x_i y_*\) is \(x_i^\perp\cap z_*^\perp\) because \(y_*=\sqrt{1-c^2}\,z_*-cx_i\). In that plane, take the unit direction of \(u\) as the first coordinate axis. Apart from at most one exceptional direction corresponding to \(a\), every nonzero projected direction has strictly negative first coordinate. Of the two closed quadrants in the right half-plane, one avoids all directions provided the exceptional direction is off the positive first coordinate axis. If the exceptional direction lies on the positive first coordinate axis, rotate the upper closed quadrant slightly upward. The exceptional direction moves outside the cone and the other finitely many directions remain outside. Thus the chosen closed quadrant is also disjoint from the closure of the nonzero projected directions. Since \(x_i\) is isolated in \(M\), the secant limit set \(B\) is empty. The chosen closed quadrant and any other closed quadrant satisfy Lemma~\ref{lem:quadrants}, a contradiction.
+
+Thus \(L=\varnothing\), so the minimal bad compact set \(M\) is compact and every point is isolated. It must be finite. Section~\ref{sec:3} gives a partition into five pieces of strictly smaller diameter, ruling out all bad cospherical compact sets at intermediate radii.
+
+\section{A five-piece cover in the equilateral layer}\label{sec:6}
+
+\begin{lemma}[Equilateral layer]\label{lem:equilateral}
+Let \(X\) be a compact subset of the unit sphere \(S^3\) in \(\mathbb R^4\), with all pairwise inner products at least \(-1/2\). Call two points adjacent when equality holds. If there is a triangle of adjacent points \(p,q,r\) with \(N(p)=\{q,r\}\) and \(N(q)=\{p,r\}\), then \(X\) can be covered by five compact pieces of diameter strictly less than \(\sqrt3\). Both \(p,q\) may be accumulation points, and there is no restriction on the degree of \(r\).
+\end{lemma}
+
+\subsection{Separating off the fifth piece}\label{sec:6.1}
+
+We have \(p+q+r=0\). Remove a small relatively open ball about \(r\) and take its closure as the fifth piece. Choose the radius so that its diameter is less than \(\sqrt3\) and the remaining compact set \(Y\) retains \(p,q\). In \(Y\) the only neighbor of either of \(p,q\) is the other. Let \(W=\{p,q\}^\perp\) and write \(w_x\) for the orthogonal projection of the point onto \(W\). By the barycentric-coordinate argument in Section~\ref{sec:3.3}, the only points of \(Y\) with zero projection are \(p,q\).
+
+The same argument shows that if \(x,y\in Y\setminus\{p,q\}\) are adjacent, then
+\begin{equation}\label{eq:7}
+w_x\cdot w_y<0 .
+\end{equation}
+
+It remains to partition \(Y\) into four pieces of diameter strictly less than the equilateral distance. Suppose this is impossible. Then for every sufficiently small \(\epsilon>0\), the graph with edges defined by \(x\cdot y<-1/2+\epsilon\) has no four-coloring. We call the edges of this graph near-edges. In any proper four-coloring, points of the same color satisfy \(x\cdot y\ge-1/2+\epsilon\), so the closure of each color class has diameter at most \(\sqrt{3-2\epsilon}<\sqrt3\).
+
+\subsection{Local coordinates}\label{sec:6.2}
+
+Use the following notation only when \(\|x-p\|\le.001,\ \|y-q\|\le.001\). Set \(c=1/2,\ k=1-c^2=3/4,\ \kappa=c/k=2/3\). Define
+\[
+\begin{array}{lll}
+ u=1-p\cdot x, & g=c+q\cdot x, & D_x=1-(u-cg/2)/k,\\
+ v=1-q\cdot y, & j=c+p\cdot y, & D_y=1-(v-cj/2)/k,\\
+ U=u/D_x, & G=g/D_x, & A=w_x/D_x,\\
+ V=v/D_y, & J=j/D_y, & B=-w_y/D_y .
+\end{array}
+\]
+
+Here \(0\le g\le u\) because \(c+r\cdot x=u-g\ge0\). Likewise, \(0\le j\le v\). From \(u=|x-p|^2/2\) and \(v=|y-q|^2/2\) we get \(0\le u,v\le 5\cdot10^{-7}\). Thus \(.999<D_x,D_y\le1\), and \(U,V,G,J\) all lie in \([0,10^{-6}]\). Also, since \(w_x,w_y\) are the orthogonal projections of \(x-p,y-q\), respectively, we have \(\|A\|,\|B\|\le 10^{-3}/.999<.002\). We have \(U=0\) exactly when \(x=p\), and \(V=0\) exactly when \(y=q\).
+
+To check the normalized mixed terms, write \(\xi_x=(1-u,-c+g)^{\mathsf T}\) and \(\xi_y=(-c+j,1-v)^{\mathsf T}\). Let \(L_{pq}\) be the inverse Gram matrix of \(p,q\), namely \(\left(\begin{smallmatrix}1&c\\c&1\end{smallmatrix}\right)/k\). The inner product of the planar projections is \(\xi_x^{\mathsf T}L_{pq}\xi_y\), and the squared norm of the first projection is \(\xi_x^{\mathsf T}L_{pq}\xi_x\), so
+\[
+\begin{aligned}
+ c+x\cdot y
+ &=g+j+(cuv-uj-gv+cgj)/k+w_x\cdot w_y \\
+ &=gD_y+jD_x+\kappa uv+w_x\cdot w_y,\\
+ \|w_x\|^2&=2u-(u^2-2cug+g^2)/k.
+\end{aligned}
+\]
+
+Divide the distance slack by \(D_xD_y\) and the squared norm by \(D_x^2\) to obtain
+\begin{equation}\label{eq:8}
+\frac{c+x\cdot y}{D_x D_y}=G+J+\kappa UV-A\cdot B\ge0,
+\end{equation}
+\begin{equation}\label{eq:9}
+\|A\|^2=2U+P(U,G),\qquad P(U,G)=(U^2+cUG-G^2)/k.
+\end{equation}
+
+The same identity \eqref{eq:9} holds on the other side. Equality in \eqref{eq:8} holds exactly when the two points are adjacent. Below, we denote a local diameter edge with \(x,y\) near \(p,q\), respectively, by \((A,B)\), retaining all its coordinates.
+
+\subsection{Comparing two diameter edges}\label{sec:6.3}
+
+Let \(\Delta\) denote the difference obtained by subtracting a coordinate of the second edge from the corresponding coordinate of the first, for example \(\Delta A=A-A'\). Apply \eqref{eq:8} to the two cross pairs and use the equalities for the two diameter edges to obtain
+\begin{equation}\label{eq:10}
+\Delta A\cdot B'-\kappa\Delta U\,V'\le\Delta G
+           \le\Delta A\cdot B-\kappa\Delta U\,V,\qquad
+ \Delta A\cdot\Delta B\ge\kappa\Delta U\,\Delta V .
+\end{equation}
+
+The primes refer to the second edge. The first inequality gives \(|\Delta G|\le.002\|\Delta A\|+10^{-6}|\Delta U|\). Taking the difference of the polynomials in \eqref{eq:9} gives
+\[
+k\bigl(P(U,G)-P(U',G')\bigr)
+ =\Delta U\,(U+U'+cG)+\Delta G\,(cU'-G-G').
+\]
+
+After division by \(k\), each of the two coefficients has absolute value at most \(4\cdot10^{-6}\). Therefore
+\[
+(2-4\cdot10^{-6})|\Delta U|\le .004\|\Delta A\|+4\cdot10^{-6}|\Delta G|.
+\]
+
+Substitute the bound on \(|\Delta G|\) and rearrange to obtain
+\[
+(2-4\cdot10^{-6}-4\cdot10^{-12})|\Delta U|
+ \le (.004+8\cdot10^{-9})\|\Delta A\|.
+\]
+
+Thus \(|\Delta U|\le .003\|\Delta A\|\), and substitution gives \(|\Delta G|\le .003\|\Delta A\|\) as well. These bounds include the case \(\Delta A=0\). The other side is analogous. Since \(\kappa(.003)^2\le10^{-5}\), \eqref{eq:10} yields
+\begin{equation}\label{eq:11}
+\Delta A\cdot\Delta B\ge-10^{-5}\|\Delta A\|\|\Delta B\|.
+\end{equation}
+
+Fix orthonormal coordinates on \(W\). We compare only the following two types of diameter edge, one of each type.
+\[
+\begin{array}{lll}
+ + & A=(a,d),        & B=(b,-f),\\
+ - & A'=(a',-d'),    & B'=(b',f').
+ \end{array}
+\]
+
+Here \(a,b,a',b'\ge0,\ d,f,d',f'>0\). Let
+\[
+\sigma=\frac{a-a'}{d+d'},\qquad \tau=\frac{b-b'}{f+f'},\qquad \delta=10^{-5}.
+\]
+
+We then have \(\Delta A=(d+d')(\sigma,1)\) and \(\Delta B=(f+f')(\tau,-1)\). Dividing \eqref{eq:11} by the positive number \((d+d')(f+f')\) gives \(1-\sigma\tau\le\delta\sqrt{1+\sigma^2}\sqrt{1+\tau^2}\). Applying \(\sqrt{1+t^2}\le1+|t|\) gives
+\begin{equation}\label{eq:12}
+1-\sigma\tau\le\delta(1+|\sigma|)(1+|\tau|).
+\end{equation}
+
+If \(\sigma+\tau=0\), then \eqref{eq:12} gives \(1+\sigma^2\le\delta(1+|\sigma|)^2\le 2\delta(1+\sigma^2)\), a contradiction. Thus the sign of \(\sigma+\tau\) is well defined.
+
+Suppose changing \(A\) or \(A'\) flips the sign. The ratio \(\tau\) is fixed. Since \eqref{eq:12} is unchanged by negating both ratios, assume \(\tau\ge0\). In the comparison with negative sign, write \(\sigma=-\lambda\), so \(\lambda>\tau\). If \(\tau\ge1\), the right-hand side of \eqref{eq:12} is at most \(4\delta\lambda\tau\), contradicting the left-hand side \(1+\lambda\tau\). If \(2\delta\le\tau\le1\), the right-hand side is at most \(2\delta(1+\lambda)\), while the left-hand side is at least \(1+2\delta\lambda\), again a contradiction. Thus \(|\tau|<2\delta\), allowing \(\tau=0\). For both values \(\sigma_i\) before and after the flip, \eqref{eq:12} gives
+\[
+1\le|\sigma_i||\tau|+\delta(1+|\sigma_i|)(1+|\tau|).
+\]
+
+If \(|\sigma_i|\le100\), the right-hand side is at most \(200\delta+101\delta(1+2\delta)<1\). Thus \(|\sigma_i|>100\) in both comparisons, and \(\sigma_i\) has the same sign as \(\sigma_i+\tau\). When changing \(B\) or \(B'\), the two ratios exchange roles.
+
+\subsection{Strict ordering when a change at one endpoint flips the sign}\label{sec:6.4}
+
+A sign flip also orders the radial coordinates of the unchanged endpoints.
+\begin{equation}\label{eq:13}
+\boxed{\ \text{Changing }A\text{ flips the sign}\quad\Longrightarrow\quad V<V'.\ }
+\end{equation}
+
+Changing \(A'\) instead gives \(V'<V\). Changing \(B,B'\) gives \(U<U',U'<U\), respectively. These conclusions follow by exchanging the two edges, exchanging the coordinate groups, or reversing the second coordinate axis.
+
+Suppose the flip occurs when the two edges \((A_i,B)\), \(i=0,1\), are compared with the same edge \((A',B')\). Let \(s_i=a_i-a'\). The previous subsection gives opposite signs for \(s_0,s_1\) and gives \(d_i+d'<.01|s_i|\). Take a convex combination with positive weights such that \(\bar a=a'\), and use overbars for the same weights throughout. Let \(L=\bar U-U'\) and \(D=\bar d+d'>0\). Taking this convex combination in the first inequality of \eqref{eq:10} gives
+\[
+D f'-\kappa L V'\le \bar G-G'\le -D f-\kappa L V.
+\]
+
+Thus \(\kappa L(V-V')\le-D(f+f')<0\). Dropping the positive term \(Df'\) in the lower bound and the negative term \(-Df\) in the upper bound also gives \(-\kappa LV'\le\bar G-G'\le-\kappa LV\). From \(V,V'\le10^{-6}\) we obtain \(|\bar G-G'|\le10^{-6}|L|\).
+
+It remains to prove \(L>0\). For this, compare the squared norms of the transverse projections. By \(\bar a=a'\),
+\[
+\overline{\|A_i\|^2}-\|A'\|^2
+   =\overline{s_i^2}+\overline{d_i^2}-(d')^2
+   \ge .9999\,\overline{s_i^2} .
+\]
+
+Expand the quadratic in \eqref{eq:9} about \((U',G')\). The weighted average of the linear terms is
+\[
+\frac{(2U'+cG')L+(cU'-2G')(\bar G-G')}{k}.
+\]
+
+By \(|\bar G-G'|\le10^{-6}|L|\) and \(U',G'\le10^{-6}\), its absolute value is at most \(5\cdot10^{-6}|L|\). The quadratic remainder is \(P(U_i-U',G_i-G')\). By the difference estimates of Section~\ref{sec:6.3} and \(\|A_i-A'\|^2=s_i^2+(d_i+d')^2\), its absolute value is at most
+\[
+\frac{2+c}{k}\cdot.003^2(1+.01^2)s_i^2 < .00004s_i^2 .
+\]
+
+Hence \(2L+5\cdot10^{-6}|L|\ge .99986\,\overline{s_i^2}>0\). This proves \eqref{eq:13}.
+
+\subsection{The sign table for two paths}\label{sec:6.5}
+
+Take a sequence of \(+\) edges and a sequence of \(-\) edges, such that consecutive edges in each sequence share an endpoint. Put the pairwise comparison signs in a table. In any adjacent two-by-two block, \textbf{a horizontal flip and a vertical flip cannot both occur}. Otherwise, the two sides with flips share a corner.
+
+\begin{itemize}
+\item If the changed endpoints are of different types among \(A,B\), the absolute value of the same ratio at the common corner must be both less than \(2\delta\) and greater than \(100\).
+\item If both changes are of type \(A\), the entire block shares \(B,B'\), and \eqref{eq:13} requires both \(V<V'\) and \(V'<V\). The case when both changes are of type \(B\) is analogous.
+\end{itemize}
+Thus the entire table cannot contain both a horizontal flip and a vertical flip. Indeed, a horizontal flip forces both vertical sides of the adjacent block to retain their signs. Its opposite side must then also have a horizontal flip, and this propagates through all rows. A vertical flip likewise propagates through all columns, and the two propagations must meet, a contradiction.
+
+In any fixed closed region \(d,f,d',f'\ge\eta>0\), this exclusion still holds for nearly adjacent pairs when \(\epsilon>0\) is sufficiently small. To obtain a uniform threshold, use the numerator of the sign comparison
+\[
+S=(a-a')(f+f')+(b-b')(d+d'),
+\]
+
+It has the same sign as \(\sigma+\tau\). On the compact parameter set of one local pair of type \(+\) and one of type \(-\), impose \(S=0\). The sum of the two slacks \(\sum_{(x,y)}(c+x\cdot y)\) is continuous and nonnegative. If it vanishes, both pairs are genuine diameter edges, contrary to \(S\ne0\) in Section~\ref{sec:6.3}. Therefore, whenever the parameter set is nonempty, the sum has a positive minimum. Take \(\epsilon\) less than half of this minimum, so that any comparison of two such near-edges has a well-defined sign.
+
+Next take two local pairs of type \(+\) and two of type \(-\). In each type, require the two pairs to share either their first endpoint or their second endpoint as points of \(Y\). Choose a sign pattern at the four corners with both a horizontal and a vertical flip. Express each corner sign by \(S\ge0\) or \(S\le0\) to obtain a compact set of bad configurations. If the sum of the four slacks vanishes, all four pairs are genuine diameter edges. Then \(S\ne0\) at every corner, so the weak sign conditions become strict and the preceding block argument rules out the configuration. Hence the sum of the slacks has a positive minimum on each nonempty bad configuration set. Taking \(\epsilon\) less than one quarter of that minimum excludes the configuration. There are only finitely many choices of endpoint equalities and sign patterns. An empty configuration set can be assigned any positive threshold. Take the minimum of all thresholds to obtain a single positive threshold governing all comparisons of two edges and all adjacent blocks. This applies to finite paths of arbitrary length.
+
+\subsection{Constructing the alternating paths and deriving a contradiction}\label{sec:6.6}
+
+\emph{Fixing the scales and a common threshold.} Write \(Y_p(t),Y_q(t)\) for the closed neighborhoods in \(Y\) of \(p,q\), respectively, consisting of points at distance at most \(t\). Given \(b_0>0\), we can choose \(0<a_0<b_0\) and \(\epsilon_0>0\) such that, whenever \(0<\epsilon\le\epsilon_0\), every near-edge from \(Y_p(a_0)\) ends in \(Y_q(b_0)\), and the same holds with \(p,q\) exchanged. Otherwise, take a sequence of near-edges with one endpoint tending to \(p\) and slack tending to zero, while the other endpoint stays outside \(Y_q(b_0)\). A subsequence of those other endpoints converges to a neighbor of \(p\) at distance at least \(b_0\) from \(q\), contradicting \(N_Y(p)=\{q\}\). First use this fact to choose \(0<R<10^{-3}\) so that all near-edges from a neighborhood of radius \(R\) reach the opposite neighborhood of radius \(10^{-3}\).
+
+For a local pair between the two disjoint neighborhoods of radius \(10^{-3}\), define its scale by \(m=\max(\|x-p\|,\|y-q\|)\). In the closed sign regions for the two types, temporarily allow the absolute values of the vertical coordinates to be zero. Given \(T>0\), if local diameter edges with \(m\ge T\) exist, their two nonnegative horizontal coordinates have a uniform positive lower bound. Indeed, if one endpoint is \(p\) or \(q\), the other must be \(q\) or \(p\), respectively, so \(U,V>0\) on all diameter edges with \(m\ge T\). In either edge type the product of the vertical coordinates is nonpositive, so \eqref{eq:8} gives \(ab\ge A\cdot B=G+J+\kappa UV>0\), even when a vertical coordinate is zero. For fixed \(T\), this family of diameter edges is compact. We can therefore choose a smaller positive lower bound \(\lambda_T\) so that both horizontal coordinates exceed \(\lambda_T\) for every near-edge of either type with \(m\ge T\) at a sufficiently small threshold. If there are no such diameter edges, then there are no such near-edges at a sufficiently small threshold, and \(\lambda_T\) can be any positive number.
+
+Fix the following scales in order. Each restriction on near-edges only requires \(\epsilon\) to be below a positive threshold.
+
+\begin{enumerate}
+\item Choose \(R_1<R\) so that both horizontal coordinates of every local pair with \(m\le R_1\) are less than \(\lambda_R\). This is possible because both coordinates vanish at \((p,q)\).
+\item Choose \(R_2<R_1\) so that every near-edge from a neighborhood on either side of radius \(R_2\) satisfies \(m\le R_1\).
+\item Choose \(R_3<R_2\) so that both horizontal coordinates of every local pair with \(m\le R_3\) are less than \(\lambda_{R_2}\).
+\item Choose \(R_4<R_3\) so that every near-edge from a neighborhood on either side of radius \(R_4\) satisfies \(m\le R_3\). Then choose \(\rho<R_4\) so that every near-edge from a neighborhood on either side of radius \(\rho\) satisfies \(m\le R_4\).
+\end{enumerate}
+Let \(K_\rho=\{x\in Y:\|x-p\|\ge\rho,\ \|x-q\|\ge\rho\}\). It is compact, and \(w_x\ne0\) on it. By \eqref{eq:7}, the angle between the two projected directions of any diametral pair in \(K_\rho\) is uniformly strictly greater than \(\pi/2\). Thus we can fix a small angle \(\alpha>0\) and require \(\epsilon\) to be small enough that the angle between the projections of any near-edge in \(K_\rho\) exceeds \(\pi/2+\alpha\). If this compact set has no diametral pair, it has no near-edge at a sufficiently small threshold either. Both colorings use the same \(\alpha\). One shortens each upper quadrant by \(\alpha\) at its horizontal boundary and extends each lower quadrant by \(\alpha\). The other shortens the lower quadrants and extends the upper quadrants in the same way. Every sector has angle at most \(\pi/2+\alpha\), so under either coloring, points of \(K_\rho\) in the same sector do not form a near-edge.
+
+In the shortened sectors, the absolute value of the vertical coordinate is at least \(\|w_x\|\sin\alpha\). Since \(\|w_x\|\) has a positive lower bound on \(K_\rho\) and \(0<D_x,D_y\le1\), the shortened sectors in both colorings give a common positive lower bound \(\eta\) for the normalized vertical coordinates of Section~\ref{sec:6.5}. If \(K_\rho\) is empty, \(Y\) consists of just two precolored groups of small diameter, so four pieces already suffice. Now choose one \(\epsilon>0\) that meets the thresholds for the scales, the projected angles, and the bound for \(\eta\) in Section~\ref{sec:6.5}, and makes each of the two groups of radius \(\rho\) free of near-edges. Both paths below use this same near-edge threshold.
+
+\emph{Constructing the two paths.} First use the sectors with shortened upper quadrants. Precolor \(Y_p(\rho)\) northwest and \(Y_q(\rho)\) northeast. Give the remaining points provisional colors according to their sectors, assigning either label at a boundary. Take two classes of unprecolored points, \(P_+\) and \(Q_+\). The former consists of provisionally northeast points in \(Y_p(10^{-3})\), and the latter of provisionally northwest points in \(Y_q(10^{-3})\). Retain all near-edges between them to obtain a bipartite graph. Take every point in either class within distance \(R_4\) of its own center as a starting vertex.
+
+If no finite path from any starting vertex reaches a point at distance at least \(R\) from its own center, swap the northeast and northwest colors of all points reachable from the starting vertices along finite paths. Only two types of potential conflict need to be checked.
+
+\begin{itemize}
+\item For a near-edge with neither endpoint precolored, a monochromatic edge can be introduced only if exactly one endpoint changes color. That endpoint is within radius \(R\), so the other endpoint is in the opposite neighborhood of radius \(10^{-3}\). Its original color is the one to which the first endpoint changes, so it belongs to the opposite class of the bipartite graph. It is reachable along this edge and must also have changed color, a contradiction.
+\item For a near-edge with one endpoint precolored, the unprecolored endpoint must be within radius \(R_4\) on the opposite side. The provisional color of the opposite class is exactly the precolored endpoint's color. If the unprecolored endpoint originally had that color, it is a starting vertex and changes color, removing the conflict. If it originally had a different color, it does not belong to the opposite class and retains its color. Edges with both endpoints precolored cause no conflict either, because each group contains no near-edge and the two groups have different colors.
+\end{itemize}
+This gives a four-coloring, contrary to the assumption in Section~\ref{sec:6.1}. The required finite path therefore exists. Truncate it at the first vertex at distance at least \(R\) from its center. Write each edge with the \(p\) side first and the \(q\) side second. Since \(B=-w_y/D_y\), every edge on the path has type \(+\), and consecutive edges share an endpoint.
+
+Now use the sectors with shortened lower quadrants, precolor \(Y_p(\rho),Y_q(\rho)\) southwest and southeast, respectively, and use the southeast class on the \(p\) side and the southwest class on the \(q\) side. The same reachability argument gives a path of type \(-\). Both colorings use the same horizontal axis, the same scales, and the same \(\epsilon\). Thus the two paths can be used together in the sign table of Section~\ref{sec:6.5}.
+
+\emph{Forcing both kinds of flip.} The first edge of each path starts at a vertex within radius \(R_4\), so \(m\le R_3\). The edge that first reaches a distance of at least \(R_2\) leaves a vertex at distance less than \(R_2\), so \(R_2\le m\le R_1\). The last edge satisfies \(m\ge R\). By the choice of scales, both horizontal coordinates of the first edge of either path are smaller than the corresponding coordinates of this middle edge of the other path. Both coordinates of its last edge are greater. Thus, when the middle edge of the \(-\) path is the reference, \(\sigma+\tau\) is negative for the first edge of the \(+\) path and positive for its last edge. When the middle edge of the \(+\) path is the reference, the corresponding signs for the first and last edges of the \(-\) path are positive and negative, respectively. Thus the same table contains both a horizontal and a vertical flip, contradicting Section~\ref{sec:6.5}.\hfill\qedsymbol
+
+\section{Proofs of the main theorem and corollary}\label{sec:7}
+
+\subsection{Proof of Theorem~\ref{thm:endpoints}}\label{sec:7.1}
+
+Assume \(\operatorname{diam}X=1\). The diameter-edge relation is closed in \(X\times X\), so its first-coordinate projection \(E_X\) is compact. Compactness gives a diameter edge, hence \(\operatorname{diam}E_X=1\). By hypothesis \(E_X\) is cospherical, and the preceding sections give a cover of it by at most five compact pieces of strictly smaller diameter. Thicken the pieces by closed neighborhoods in \(X\) so that their relative interiors cover \(E_X\). The complement in \(X\) of the union of those interiors is compact. None of its points belongs to \(E_X\), so no point of the complement forms a diametral pair with any point of \(X\). Add the complement to any one thickened piece. The resulting compact piece still has strictly smaller diameter. Restoring the scale completes the proof.\hfill\qedsymbol
+
+\subsection{Proof of Corollary~\ref{cor:bounded}}\label{sec:7.2}
+
+The closure of a bounded cospherical set is compact, lies on the same sphere, and has the same diameter. Apply Theorem~\ref{thm:endpoints} to the closure, restrict the cover to the original set, and remove overlaps as in Section~\ref{sec:1} to obtain the desired partition.
+
+The five vertices of a regular four-dimensional simplex are cospherical, and every pair of distinct vertices is at distance equal to the diameter of the vertex set. Each piece of strictly smaller diameter therefore contains at most one vertex, so at least five pieces are necessary.\hfill\qedsymbol
+
+\section{Lean formalization}\label{sec:8}
+
+\subsection{Correspondence of theorems}\label{sec:8.1}
+
+The two main results of this paper are formalized in the \LeanName{BorsukFormal.Cospherical} module in Lean 4.35.0.\hspace{.5em}\href{../BorsukFormal/Cospherical.lean}{\mbox{Module entry point}}
+
+\begingroup\small
+\noindent
+\begin{tabularx}{\linewidth}{@{}p{0.14\linewidth} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Result} & \textbf{Lean theorem and formal statement} \\
+\midrule
+Theorem~\ref{thm:endpoints} & \LeanName{compactCover_of_cospherical_diameterEndpoints}\par
+  The set \LeanName{diameterEndpoints X} is precisely \(E_X\). The hypothesis places all the endpoints on a common sphere. The compact pieces have union exactly \(X\), and each has diameter strictly less than \(\operatorname{diam}X\). \\
+\addlinespace
+Corollary~\ref{cor:bounded} & \LeanName{strictPartition_of_bounded_cospherical}\par
+  The input is a bounded cospherical set of positive diameter. The output consists of pairwise disjoint pieces with union \(X\), each of diameter strictly less than \(\operatorname{diam}X\). \\
+\bottomrule
+\end{tabularx}
+\par\endgroup
+
+The formalization represents \(\mathbb R^4\) by \LeanName{Space 4} and indexes the pieces by \LeanName{Fin 5}. Discarding empty pieces leaves at most five. A common center and radius witness cosphericity. A diametral pair on the sphere gives \(2R\ge\operatorname{diam}X>0\), so the radius is positive. The overlaps in the compact cover of Theorem~\ref{thm:endpoints} can be removed by \LeanName{CompactCover.partition}, as in Section~\ref{sec:1.2}. The simplex example in Section~\ref{sec:7.2} establishes sharpness of the number of pieces.\hspace{.5em}\href{../BorsukFormal/Cospherical/Main.lean}{\mbox{Theorem source}}\hspace{.5em}\href{../BorsukFormal/Basic.lean#L73}{\mbox{Overlap-removal lemma}}
+
+\subsection{Proof implementation and axiom audit}\label{sec:8.2}
+
+The variance bound in Section~\ref{sec:2.2} uses the squared-distance identity at each support point. The strict projection bound follows by squaring and comparing with the critical equality. The finite bounds in Section~\ref{sec:2.3} are verified exactly on pairs of rational numbers by the Lean kernel and then extended to real polytopes using active constraints and extreme points.\hspace{.5em}\href{../BorsukFormal/Cospherical/LargeRadiusSupport.lean#L142}{\mbox{Variance bound}}\hspace{.5em}\href{../BorsukFormal/Cospherical/LargeRadius.lean#L85}{\mbox{Strict projection bound}}\hspace{.5em}\href{../BorsukFormal/Cospherical/ProjectionCertificate.lean#L132}{\mbox{Projection certificate}}
+
+Section~\ref{sec:5.2} uses the tangential support function to obtain balance and isolation, then extends balance to the closure using compactness of the graph of the set-valued map that sends a point to the convex hull of its neighbors. Section~\ref{sec:5.3} constructs a separating normal from a direction minimizing the inner product in the spherical cap.\hspace{.5em}\href{../BorsukFormal/Cospherical/TangentNeighbors.lean#L113}{\mbox{Tangential support}}\hspace{.5em}\href{../BorsukFormal/Cospherical/NeighborBalance.lean#L50}{\mbox{Neighbor convex-hull graph}}\hspace{.5em}\href{../BorsukFormal/Cospherical/MiddleCap.lean#L19}{\mbox{Spherical-cap separation}}
+
+The \(\ell^1\) estimates in Section~\ref{sec:6.3} give bounds on the slope ratios. The propagation of signs in Section~\ref{sec:6.5} is verified on a finite Boolean grid. The near-edge threshold is chosen using compact configurations of at most four edges and applies to two alternating paths of arbitrary length.\hspace{.5em}\href{../BorsukFormal/Cospherical/EquilateralAlgebra.lean#L124}{\mbox{Slope ratios}}\hspace{.5em}\href{../BorsukFormal/Cospherical/EquilateralUniform.lean#L145}{\mbox{Uniform threshold}}
+
+Both theorem entry points passed a full library build and an axiom audit, and depend only on \LeanName{propext}, \LeanName{Classical.choice}, and \LeanName{Quot.sound}.\hspace{.5em}\href{../AxiomAudit.lean#L33}{\mbox{Axiom audit}}
+
+\appendix
+\section*{Appendix A\quad Exact arithmetic of the projection cover}\label{app:arithmetic}
+\pdfbookmark[1]{Appendix A. Exact arithmetic of the projection cover}{app:arithmetic}
+
+Denote the three polytopes of Section~\ref{sec:2.3} by \(P_0,P_1,P_*\), respectively. Write each constraint as \(u\cdot x\le b\), with an integer normal vector \(u\) and right-hand side \(b\) in \(\mathbb Q(\sqrt3)\). Enumerate triples of constraints, use Cramer's rule to find the intersection for linearly independent active triples, and retain only points satisfying all constraints. The maximum squared distances for \(P_0,P_1\) are obtained by comparing vertex pairs. For \(P_*\), the test uses the fixed ball center \((1/4,1/4,1/4)\). The verification script represents \(a+b\sqrt3\) by a pair of rationals and determines its sign using rational comparisons.
+
+The vertex counts and maximum squared distances in Table~\ref{tab:projection}, together with the strict upper-bound comparisons for the first and fifth pieces, can be reproduced with a standalone script.\hspace{.5em}\href{verify_cospherical_projection.py}{\mbox{Exact verification script}}
+
+\begin{thebibliography}{9}
+\bibitem{borsuk1933} Karol Borsuk. “Drei Sätze über die n-dimensionale euklidische Sphäre.” \emph{Fundamenta Mathematicae} \textbf{20} (1933), 177--190. \href{https://doi.org/10.4064/fm-20-1-177-190}{\mbox{DOI}}.
+
+\bibitem{chalmers2026} Logan R. Chalmers. “The Four-Dimensional Borsuk Number is Five or Six.” \emph{Preprints.org}, version 1 (2026). \href{https://www.preprints.org/manuscript/202611.0339}{\mbox{Preprint}}.
+\end{thebibliography}
+\end{document}
